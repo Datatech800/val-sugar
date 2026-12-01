@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sugar Nails & Valyria Nails | Estudio de Manicura</title>
+  <meta name="description" content="Estudio de diseño de uñas y manicura profesional. Elegí tu experiencia: Sugar Nails o Valyria Nails." />
+
+  <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sugar: ['"Playfair Display"', 'serif'],
+            valyria: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            sugar: {
+              bg: '#FFFFFF',
+              soft: '#FFF1F3',
+              border: '#FECDD3',
+              cherry: '#D90429',
+              dark: '#9B001C',
+              ink: '#1F1216',
+            },
+            valyria: {
+              bg: '#141417',
+              card: '#1C1C21',
+              elevated: '#24242A',
+              border: '#2F2F37',
+              silver: '#B4B4BE',
+              smoke: '#F4F4F6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos de transiciones y detalles visuales personalizados */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .split-panel {
+      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, background-color 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .split-container:hover .split-panel {
+        flex: 0.92;
+      }
+      .split-container .split-panel:hover {
+        flex: 1.08;
+      }
+    }
+
+    /* Animación de entrada de la landing */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-landing {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulso sutil para el botón flotante de WhatsApp */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .wpp-float-btn:hover {
+      animation: softPulse 1.5s infinite ease-in-out;
+    }
+
+    /* Animación de barras para el botón hamburguesa */
+    .burger-line {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.25s ease;
+      transform-origin: center;
+    }
+    .burger-active .burger-line-1 {
+      width: 1.125rem;
+      transform: translateY(5.5px) rotate(45deg);
+    }
+    .burger-active .burger-line-2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .burger-active .burger-line-3 {
+      width: 1.125rem;
+      transform: translateY(-5.5px) rotate(-45deg);
+    }
+
+    /* Animación suave de despliegue para menú mobile */
+    @keyframes menuDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .mobile-menu-open {
+      animation: menuDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900 overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA PRINCIPAL (INDEX - SOLO SELECTOR DUAL 50/50)              -->
+  <!-- ===================================================================== -->
+  <main id="dual-selector" class="split-container fixed inset-0 z-40 flex flex-col md:flex-row w-full h-[100dvh] overflow-hidden">
+
+    <!-- MITAD 1: SUGAR NAILS (Luminosa, Blanco + Rojo Cherry + Cerezas) -->
+    <section
+      id="select-sugar"
+      role="button"
+      tabindex="0"
+      aria-label="Ingresar a Sugar Nails"
+      onclick="openBrand('sugar')"
+      onkeydown="if(event.key==='Enter' || event.key===' ') openBrand('sugar')"
+      class="split-panel group relative flex-1 h-1/2 md:h-full w-full md:w-1/2 bg-sugar-bg hover:bg-sugar-soft/70 border-b md:border-b-0 md:border-r border-rose-200 flex flex-col items-center justify-center px-6 py-6 cursor-pointer select-none overflow-hidden"
+    >
+      <!-- Decoración sutil de fondo -->
+      <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 md:w-72 md:h-72 rounded-full bg-rose-100/70 blur-2xl transition-transform duration-500 group-hover:scale-110"></div>
+      <div class="pointer-events-none absolute -bottom-16 -right-12 w-44 h-44 md:w-64 md:h-64 rounded-full bg-red-50 blur-2xl"></div>
+
+      <div class="relative z-10 flex flex-col items-center text-center max-w-sm">
+        <!-- Ícono SVG minimalista de cerezas -->
+        <div class="mb-3 md:mb-5 w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-sugar-soft border border-sugar-border flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
+          <svg class="w-7 h-7 md:w-9 md:h-9 text-sugar-cherry" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Tallos curvos -->
+            <path d="M16 28C17 19 22 12 31 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M32 31C31 21 30 14 31 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <!-- Hoja delicada -->
+            <path d="M31 8C35 7 39 9 40 13C36 14 32 12 31 8Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Cereza izquierda -->
+            <circle cx="15" cy="33" r="7" fill="currentColor"/>
+            <path d="M12.5 30.5C13.2 29.5 14.3 29 15.5 29" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Cereza derecha -->
+            <circle cx="32" cy="35" r="7" fill="currentColor"/>
+            <path d="M29.5 32.5C30.2 31.5 31.3 31 32.5 31" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="font-sugar text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-sugar-cherry">
+          Sugar Nails
+        </h1>
+
+        <p class="mt-2.5 md:mt-3.5 text-xs sm:text-sm md:text-base text-neutral-600 leading-relaxed">
+          Manicura profesional, semipermanente, capping y diseños personalizados con terminación impecable.
+        </p>
+
+        <span class="mt-4 md:mt-7 inline-flex items-center gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full bg-sugar-cherry text-white text-xs sm:text-sm font-semibold shadow-md shadow-rose-500/20 transition-all duration-300 group-hover:bg-sugar-dark group-hover:shadow-lg group-hover:shadow-rose-500/30">
+          <span>Ingresar a Sugar Nails</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+    <!-- MITAD 2: VALYRIA NAILS (Oscura Refinada, Carbón Profundo + Plata/Blanco) -->
+    <section
+      id="select-valyria"
+      role="button"
+      tabindex="0"
+      aria-label="Ingresar a Valyria Nails"
+      onclick="openBrand('valyria')"
+      onkeydown="if(event.key==='Enter' || event.key===' ') openBrand('valyria')"
+      class="split-panel group relative flex-1 h-1/2 md:h-full w-full md:w-1/2 bg-valyria-bg hover:bg-[#19191E] flex flex-col items-center justify-center px-6 py-6 cursor-pointer select-none overflow-hidden"
+    >
+      <!-- Resplandor metálico sutil -->
+      <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 md:w-72 md:h-72 rounded-full bg-zinc-700/20 blur-3xl transition-transform duration-500 group-hover:scale-110"></div>
+      <div class="pointer-events-none absolute -bottom-16 -left-12 w-44 h-44 md:w-64 md:h-64 rounded-full bg-zinc-800/40 blur-2xl"></div>
+
+      <div class="relative z-10 flex flex-col items-center text-center max-w-sm">
+        <!-- Ornamento lineal refinado en SVG -->
+        <div class="mb-3 md:mb-5 w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-valyria-card border border-[#525263] flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:-translate-y-1">
+          <svg class="w-7 h-7 md:w-9 md:h-9 text-valyria-smoke" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 4L27.2 20.8L44 24L27.2 27.2L24 44L20.8 27.2L4 24L20.8 20.8L24 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M24 12L25.8 22.2L36 24L25.8 25.8L24 36L22.2 25.8L12 24L22.2 22.2L24 12Z" fill="currentColor" fill-opacity="0.15"/>
+            <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <h2 class="font-valyria text-3xl sm:text-4xl md:text-[2.75rem] lg:text-5xl font-bold tracking-wider text-valyria-smoke">
+          Valyria Nails
+        </h2>
+
+        <p class="mt-2.5 md:mt-3.5 text-xs sm:text-sm md:text-base text-valyria-silver leading-relaxed">
+          Nail art de autor, efectos cromados, estructuras esculpidas y detalles a medida.
+        </p>
+
+        <span class="mt-4 md:mt-7 inline-flex items-center gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full bg-valyria-smoke text-valyria-bg text-xs sm:text-sm font-semibold shadow-md shadow-black/50 transition-all duration-300 group-hover:bg-white group-hover:shadow-lg group-hover:shadow-white/15">
+          <span>Ingresar a Valyria Nails</span>
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CONTENEDOR DE LANDING INDIVIDUAL (DINÁMICO SEGÚN MARCA ELEGIDA)    -->
+  <!-- ===================================================================== -->
+  <div id="brand-landing" class="hidden min-h-screen flex flex-col">
+
+    <!-- A. HEADER STICKY MOBILE-FIRST -->
+    <header id="landing-header" class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-300">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-3">
+
+        <!-- Logo + Nombre de marca (sin subtítulos) -->
+        <a href="#top" class="flex items-center gap-2.5 focus:outline-none min-w-0">
+          <span id="header-logo-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"></span>
+          <span id="header-brand-title" class="text-lg sm:text-2xl leading-none truncate"></span>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="#servicios" class="nav-link transition-opacity hover:opacity-75">Servicios y Precios</a>
+          <a href="#galeria" class="nav-link transition-opacity hover:opacity-75">Galería</a>
+          <a href="#ubicacion" class="nav-link transition-opacity hover:opacity-75">Horarios y Ubicación</a>
+        </nav>
+
+        <!-- Acciones derecha: Cambiar Marca + Inicio + Menú Mobile -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Botón estilizado para alternar entre marcas -->
+          <button
+            type="button"
+            onclick="switchBrandDirectly()"
+            id="switch-brand-btn"
+            class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-full text-xs font-semibold border shadow-sm active:scale-95 transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
+            title="Cambiar entre Sugar Nails y Valyria Nails"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+            </svg>
+            <span id="switch-brand-label" class="whitespace-nowrap">Cambiar</span>
+          </button>
+
+          <!-- Botón volver al inicio dual -->
+          <button
+            type="button"
+            onclick="backToSelector()"
+            id="back-index-btn"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border shadow-sm active:scale-95 inline-flex items-center justify-center transition-all duration-200 cursor-pointer"
+            title="Volver al selector principal"
+            aria-label="Volver al selector principal"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+          </button>
+
+          <!-- Hamburguesa Mobile estilizada -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden w-9 h-9 rounded-full border shadow-sm flex flex-col items-center justify-center gap-[3.5px] transition-all duration-300 active:scale-90 cursor-pointer"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+          >
+            <span class="burger-line burger-line-1 block w-4 h-[1.8px] rounded-full bg-current"></span>
+            <span class="burger-line burger-line-2 block w-4 h-[1.8px] rounded-full bg-current"></span>
+            <span class="burger-line burger-line-3 block w-3 h-[1.8px] rounded-full bg-current self-end mr-[9px]"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Desplegable Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden border-t px-4 pt-3 pb-5 space-y-2">
+        <a href="#servicios" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Servicios y Precios</a>
+        <a href="#galeria" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Galería de Trabajos</a>
+        <a href="#ubicacion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Horarios y Ubicación</a>
+        <button type="button" onclick="closeMobileMenu(); backToSelector();" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold opacity-80 flex items-center gap-2">
+          <span>&larr; Volver a pantalla dividida (Inicio)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- B. HERO TIPO CARRUSEL INTERACTIVO (SWIPE + FLECHAS + INDICADORES) -->
+    <section id="top" class="relative w-full">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8 md:pt-8 md:pb-12">
+        <div
+          id="hero-carousel"
+          class="relative w-full h-[430px] sm:h-[470px] md:h-[520px] rounded-3xl overflow-hidden shadow-xl select-none"
+          onmouseenter="pauseCarousel()"
+          onmouseleave="resumeCarousel()"
+        >
+          <!-- Contenedor de Slides inyectados por JS -->
+          <div id="carousel-track" class="w-full h-full relative"></div>
+
+          <!-- Flecha Anterior -->
+          <button
+            type="button"
+            onclick="prevSlide()"
+            aria-label="Diapositiva anterior"
+            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+
+          <!-- Flecha Siguiente -->
+          <button
+            type="button"
+            onclick="nextSlide()"
+            aria-label="Diapositiva siguiente"
+            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+
+          <!-- Indicadores (Puntos inferiores) -->
+          <div id="carousel-dots" class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. SECCIÓN DE SERVICIOS CON PRECIOS EN PESOS ($ ARS) -->
+    <section id="servicios" class="py-10 md:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl mb-8 md:mb-12">
+          <span id="services-eyebrow" class="text-xs font-bold uppercase tracking-[0.22em] block mb-2"></span>
+          <h2 id="services-title" class="text-3xl sm:text-4xl font-bold tracking-tight"></h2>
+          <p id="services-desc" class="mt-2.5 text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Grilla Responsiva de Servicios -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"></div>
+
+        <!-- Nota aclaratoria de turnos -->
+        <div id="services-note" class="mt-8 p-4 sm:p-5 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="services-note-text"></p>
+          <a id="services-note-cta" href="#" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-semibold text-xs shrink-0 transition-all">
+            <span>Consultar disponibilidad</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. GALERÍA DE TRABAJOS DESTACADOS -->
+    <section id="galeria" class="py-10 md:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span id="gallery-eyebrow" class="text-xs font-bold uppercase tracking-[0.22em] block mb-2">Portafolio</span>
+            <h2 id="gallery-title" class="text-3xl sm:text-4xl font-bold tracking-tight">Trabajos Recientes</h2>
+          </div>
+          <a id="gallery-social-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold underline underline-offset-4">
+            <span id="gallery-social-text">Ver más diseños en Instagram</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+
+        <!-- Grilla 2x2 en Mobile / 4 columnas en Desktop -->
+        <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- E. HORARIOS, UBICACIÓN COMPARTIDA Y REDES SOCIALES -->
+    <section id="ubicacion" class="py-10 md:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div id="info-card" class="rounded-3xl border p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+          <!-- Columna 1: Horarios -->
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span id="icon-clock" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <h3 class="text-lg font-bold">Horarios de Atención</h3>
+            </div>
+            <ul id="hours-list" class="space-y-2 text-sm"></ul>
+          </div>
+
+          <!-- Columna 2: Ubicación del Salón -->
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span id="icon-pin" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                </svg>
+              </span>
+              <h3 class="text-lg font-bold">Ubicación</h3>
+            </div>
+            <p id="location-address" class="text-sm leading-relaxed mb-3"></p>
+            <a
+              href="#"
+              id="maps-btn"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all"
+            >
+              <span>Ver en Google Maps</span>
+              <span>&nearr;</span>
+            </a>
+          </div>
+
+          <!-- Columna 3: Redes y Contacto Directo -->
+          <div>
+            <div class="flex items-center gap-2.5 mb-3">
+              <span id="icon-social" class="w-9 h-9 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+                </svg>
+              </span>
+              <h3 class="text-lg font-bold">Redes Oficiales</h3>
+            </div>
+            <p id="social-copy" class="text-sm mb-3"></p>
+            <div id="social-buttons" class="flex flex-wrap gap-2.5"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER COMPACTO -->
+    <footer id="landing-footer" class="mt-auto border-t py-6 text-center text-xs">
+      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p id="footer-brand-copy"></p>
+        <p class="opacity-70">Diseño web por <span class="font-semibold">Stroitel Digital</span></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. BOTÓN FLOTANTE DE WHATSAPP (SOLO VISIBLE EN LANDINGS INDIVIDUALES) -->
+  <!-- ===================================================================== -->
+  <a
+    id="floating-wpp"
+    href="#"
+    aria-label="Reservar turno por WhatsApp"
+    class="wpp-float-btn hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 pl-4 pr-3.5 py-3 rounded-full shadow-2xl transition-all duration-300"
+  >
+    <span id="floating-wpp-label" class="text-xs sm:text-sm font-bold tracking-tight"></span>
+    <span class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm shrink-0">
+      <!-- Ícono oficial WhatsApp SVG -->
+      <svg class="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.582-1.726A12.74 12.74 0 0016.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.434c-1.914 0-3.79-.514-5.43-1.486l-.39-.23-3.906 1.024 1.042-3.808-.254-.404a10.575 10.575 0 01-1.628-5.63c0-5.864 4.772-10.634 10.636-10.634 2.84 0 5.51 1.106 7.518 3.114a10.566 10.566 0 013.116 7.52c0 5.864-4.772 10.634-10.634 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.16-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DE GESTIÓN DE MARCAS, CARRUSEL Y COMPONENTES DINÁMICOS     -->
+  <!-- ===================================================================== -->
+  <script>
+    // Datos completos y personalizados para cada marca
+    const BRANDS = {
+      sugar: {
+        id: 'sugar',
+        name: 'Sugar Nails',
+        otherName: 'Valyria Nails',
+        wppLink: '#',
+        wppLabel: 'Turnos Sugar',
+        titleFontClass: 'font-sugar font-bold',
+        theme: {
+          pageBg: 'bg-white text-[#1F1F24]',
+          headerBg: 'bg-white/90 border-rose-200 text-[#1F1F24]',
+          logoBox: 'bg-[#FFF5F7] border border-rose-200 text-[#D90429]',
+          brandTitle: 'text-[#D90429]',
+          switchBtn: 'bg-[#FFF5F7] hover:bg-rose-100 text-[#D90429] border-rose-200',
+          backBtn: 'bg-white hover:bg-rose-50 text-neutral-600 border-rose-200',
+          mobileMenu: 'bg-white border-rose-100 text-[#1F1F24]',
+          eyebrow: 'text-[#D90429]',
+          mutedText: 'text-neutral-600',
+          cardBg: 'bg-white border border-rose-200/90 shadow-sm hover:-translate-y-1.5 hover:border-rose-300 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 ease-out',
+          cardBadge: 'bg-[#FFF5F7] text-[#D90429]',
+          priceText: 'text-[#D90429]',
+          cardBtn: 'bg-[#FFF5F7] hover:bg-[#D90429] text-[#D90429] hover:text-white border-rose-200',
+          noteBox: 'bg-[#FFF5F7]/80 border-rose-200 text-neutral-700',
+          noteCta: 'bg-[#D90429] hover:bg-[#9B001C] text-white',
+          galleryCard: 'border-rose-200 bg-rose-50 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 ease-out',
+          infoCard: 'bg-[#FFF5F7]/60 border-rose-200 text-[#1F1F24] transition-all duration-300',
+          iconBox: 'bg-white border border-rose-200 text-[#D90429]',
+          footer: 'bg-white border-rose-100 text-neutral-600',
+          wppFloat: 'bg-white text-[#1F1F24] border border-rose-200 hover:border-[#D90429]'
+        },
+        slides: [
+          {
+            tag: 'Colección & Brillo',
+            title: 'Uñas impecables con brillo espejo y terminación cuidada',
+            subtitle: 'Semipermanente, capping y diseños personalizados pensados para resaltar tus manos todos los días.',
+            cta: 'Reservar en Sugar Nails',
+            image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #D90429 0%, #FF4D6D 55%, #FFB3C1 100%)',
+            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
+          },
+          {
+            tag: 'Capping & Esculpidas',
+            title: 'Largo natural, liviano y resistente por semanas',
+            subtitle: 'Estructuras ultrafinas y nivelación protectora en tonos clásicos, pastel o vibrantes.',
+            cta: 'Consultar turnos disponibles',
+            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #9B001C 0%, #D90429 60%, #FF758F 100%)',
+            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
+          },
+          {
+            tag: 'Nail Art a Medida',
+            title: 'Detalles minimalistas, francesitas y trazos a mano alzada',
+            subtitle: 'Traé tu idea o elegí entre nuestros diseños de temporada con productos de primera línea.',
+            cta: 'Enviar mi diseño por WhatsApp',
+            image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #C9184A 0%, #FF4D6D 50%, #FFF0F3 100%)',
+            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
+          }
+        ],
+        servicesEyebrow: 'Carta de Servicios • Sugar Nails',
+        servicesTitle: 'Servicios & Precios',
+        servicesDesc: 'Valores expresados en pesos. Todos los servicios incluyen preparación completa de cutículas e hidratación final.',
+        services: [
+          {
+            name: 'Semi',
+            price: '$14.000',
+            duration: '60 min',
+            desc: 'Limado, manicura combinada y esmaltado semipermanente de larga duración con brillo extremo.'
+          },
+          {
+            name: 'Capping',
+            price: '$18.500',
+            duration: '75 min',
+            desc: 'Baño de gel protector y nivelación sobre el largo de tu uña natural para evitar quiebres y aportar estructura.'
+          },
+          {
+            name: 'Esculpidas',
+            price: '$24.000',
+            duration: '90 min',
+            desc: 'Extensión y construcción de largo a medida con terminación liviana, resistente y súper natural.'
+          }
+        ],
+        noteText: '¿Querés sumar nail art o diseños a mano alzada a tu turno? Mandanos foto de referencia antes de asistir.',
+        gallery: [
+          {
+            title: 'French & Gloss',
+            tag: 'Semi',
+            image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Milky Pink Nivelación',
+            tag: 'Capping',
+            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Almendradas Soft Nude',
+            tag: 'Esculpidas',
+            image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Micro Detalles & Glaze',
+            tag: 'Nail Art',
+            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
+          }
+        ],
+        hours: [
+          'Martes a Viernes: 09:30 a 19:30 hs',
+          'Sábados: 10:00 a 18:00 hs',
+          'Domingos y Lunes: Cerrado'
+        ],
+        address: 'Córdoba 2349, Mar del Plata, Argentina. Atención con reserva previa.',
+        socialCopy: 'Seguí las novedades, disponibilidad de última hora y trabajos diarios de Sugar Nails.',
+        socials: [
+          { label: 'Instagram @sugarnails', url: '#' }
+        ]
+      },
+
+      valyria: {
+        id: 'valyria',
+        name: 'Valyria Nails',
+        otherName: 'Sugar Nails',
+        wppLink: '#',
+        wppLabel: 'Turnos Valyria',
+        titleFontClass: 'font-valyria font-bold tracking-wider',
+        theme: {
+          pageBg: 'bg-[#141417] text-[#F4F4F5]',
+          headerBg: 'bg-[#141417]/90 border-[#525263]/60 text-[#F4F4F5]',
+          logoBox: 'bg-[#1C1C21] border border-[#525263] text-[#F4F4F5]',
+          brandTitle: 'text-[#F4F4F5]',
+          switchBtn: 'bg-[#1C1C21] hover:bg-[#25252D] text-[#F4F4F5] border-[#525263] hover:border-[#E4E4E7]',
+          backBtn: 'bg-[#1C1C21] hover:bg-[#25252D] text-[#D4D4DC] border-[#525263] hover:border-[#E4E4E7]',
+          mobileMenu: 'bg-[#141417] border-[#525263]/60 text-[#F4F4F5]',
+          eyebrow: 'text-[#B4B4BE]',
+          mutedText: 'text-[#B4B4BE]',
+          cardBg: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-2 shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
+          cardBadge: 'bg-[#25252D] text-[#F4F4F5] border border-[#525263]',
+          priceText: 'text-white',
+          cardBtn: 'bg-[#25252D] hover:bg-[#F4F4F5] text-[#F4F4F5] hover:text-[#141417] border-[#525263] hover:border-[#E4E4E7]',
+          noteBox: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-1 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] text-[#D4D4DC] transition-all duration-300 ease-out',
+          noteCta: 'bg-[#F4F4F5] hover:bg-white text-[#141417]',
+          galleryCard: 'bg-[#1C1C21] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-2 shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
+          infoCard: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-1.5 text-[#F4F4F5] shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
+          iconBox: 'bg-[#25252D] border border-[#525263] text-[#F4F4F5]',
+          footer: 'bg-[#141417] border-[#525263]/50 text-[#B4B4BE]',
+          wppFloat: 'bg-[#1C1C21] text-[#F4F4F5] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:shadow-[0_10px_25px_-5px_rgba(228,228,231,0.25)]'
+        },
+        slides: [
+          {
+            tag: 'Diseños de Autor & Chrome',
+            title: 'Estructuras definidas, reflejos metálicos y precisión absoluta',
+            subtitle: 'Especialistas en nail art personalizado, efectos espejo, relieves 3D y acabados únicos.',
+            cta: 'Reservar en Valyria Nails',
+            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #141417 0%, #24242A 55%, #3F3F48 100%)',
+            overlayClass: 'bg-gradient-to-t from-black/90 via-black/50 to-black/25'
+          },
+          {
+            tag: 'Esculpidas & Capping',
+            title: 'Arquitectura stiletto, coffin y almendra de alto impacto',
+            subtitle: 'Construcción resistente y estilizada adaptada a tu estilo personal con máxima durabilidad.',
+            cta: 'Consultar turnos disponibles',
+            image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #09090B 0%, #18181B 60%, #27272A 100%)',
+            overlayClass: 'bg-gradient-to-t from-black/95 via-black/60 to-black/35'
+          },
+          {
+            tag: 'Arte 3D & Texturas',
+            title: 'Detalles exclusivos con relieves, apliques y trazos finos',
+            subtitle: 'Cada set se trabaja de forma personalizada cuidando cada línea y simetría.',
+            cta: 'Cotizar diseño por WhatsApp',
+            image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1400&q=80',
+            fallbackGradient: 'linear-gradient(135deg, #141417 0%, #2B2B33 65%, #5C5C68 100%)',
+            overlayClass: 'bg-gradient-to-t from-black/90 via-black/50 to-black/25'
+          }
+        ],
+        servicesEyebrow: 'Carta de Servicios • Valyria Nails',
+        servicesTitle: 'Servicios & Tarifas',
+        servicesDesc: 'Precios en pesos. Incluye preparación profunda de cutículas y sellado de alta resistencia.',
+        services: [
+          {
+            name: 'Semi',
+            price: '$14.000',
+            duration: '60 min',
+            desc: 'Preparación detallada y esmaltado semipermanente en tonos plenos, efectos o acabados mate/gloss.'
+          },
+          {
+            name: 'Capping',
+            price: '$18.500',
+            duration: '75 min',
+            desc: 'Refuerzo estructural sobre uña natural para máxima firmeza y crecimiento sin fisuras.'
+          },
+          {
+            name: 'Esculpidas',
+            price: '$24.000',
+            duration: '100 min',
+            desc: 'Alargamiento con estructura definida (almendra, coffin o stiletto) y terminación profesional.'
+          }
+        ],
+        noteText: 'Para sets con relieves 3D complejos o diseños personalizados, envianos tu idea por WhatsApp al reservar.',
+        gallery: [
+          {
+            title: 'Chrome Mirror & 3D',
+            tag: 'Esculpidas',
+            image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Stiletto Set de Autor',
+            tag: 'Esculpidas',
+            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Silver Relieve & Detalles',
+            tag: 'Nail Art',
+            image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80'
+          },
+          {
+            title: 'Matte Minimal Set',
+            tag: 'Capping',
+            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+          }
+        ],
+        hours: [
+          'Martes a Viernes: 10:00 a 20:00 hs',
+          'Sábados: 10:00 a 18:30 hs',
+          'Domingos y Lunes: Cerrado'
+        ],
+        address: 'Córdoba 2349, Mar del Plata, Argentina. Atención exclusivamente con turno.',
+        socialCopy: 'Explorá tableros de inspiración en Pinterest y los últimos sets publicados en Instagram.',
+        socials: [
+          { label: 'Instagram @valyrianails', url: '#' },
+          { label: 'Pinterest Valyria Nails', url: '#' }
+        ]
+      }
+    };
+
+    // Estado de la aplicación
+    let currentBrandKey = null;
+    let currentSlideIndex = 0;
+    let carouselInterval = null;
+
+    // Íconos SVG de marca para el Header
+    function getBrandSvg(brandKey) {
+      if (brandKey === 'sugar') {
+        return `
+          <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+            <path d="M16 28C17 19 22 12 31 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M32 31C31 21 30 14 31 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="15" cy="33" r="7" fill="currentColor"/>
+            <circle cx="32" cy="35" r="7" fill="currentColor"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L27.2 20.8L44 24L27.2 27.2L24 44L20.8 27.2L4 24L20.8 20.8L24 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
+        </svg>
+      `;
+    }
+
+    // Abrir la landing de una marca específica
+    function openBrand(brandKey) {
+      currentBrandKey = brandKey;
+      currentSlideIndex = 0;
+      const brand = BRANDS[brandKey];
+      const t = brand.theme;
+
+      // Ocultar selector inicial y mostrar landing + botón flotante
+      document.getElementById('dual-selector').classList.add('hidden');
+      const landing = document.getElementById('brand-landing');
+      landing.className = `min-h-screen flex flex-col animate-landing ${t.pageBg}`;
+      landing.classList.remove('hidden');
+
+      const wppBtn = document.getElementById('floating-wpp');
+      wppBtn.classList.remove('hidden');
+      wppBtn.className = `wpp-float-btn fixed bottom-5 right-5 z-50 flex items-center gap-2.5 pl-4 pr-3.5 py-2.5 sm:py-3 rounded-full shadow-2xl transition-all duration-300 ${t.wppFloat}`;
+      wppBtn.href = brand.wppLink;
+      document.getElementById('floating-wpp-label').textContent = brand.wppLabel;
+
+      // Configurar Header
+      const header = document.getElementById('landing-header');
+      header.className = `sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-300 ${t.headerBg}`;
+
+      const logoIcon = document.getElementById('header-logo-icon');
+      logoIcon.className = `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${t.logoBox}`;
+      logoIcon.innerHTML = getBrandSvg(brandKey);
+
+      const titleEl = document.getElementById('header-brand-title');
+      titleEl.className = `text-lg sm:text-2xl leading-none truncate ${brand.titleFontClass} ${t.brandTitle}`;
+      titleEl.textContent = brand.name;
+
+      const switchBtn = document.getElementById('switch-brand-btn');
+      switchBtn.className = `px-3.5 py-2 sm:px-4 sm:py-2 rounded-full text-xs font-semibold border shadow-sm active:scale-95 transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${t.switchBtn}`;
+      document.getElementById('switch-brand-label').innerHTML = `<span class="sm:hidden">${brand.otherName.split(' ')[0]}</span><span class="hidden sm:inline">Ir a ${brand.otherName}</span>`;
+
+      const backBtn = document.getElementById('back-index-btn');
+      backBtn.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-full border shadow-sm active:scale-95 inline-flex items-center justify-center transition-all duration-200 cursor-pointer ${t.backBtn}`;
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      mobileMenuBtn.className = `md:hidden w-9 h-9 rounded-full border shadow-sm flex flex-col items-center justify-center gap-[3.5px] transition-all duration-300 active:scale-90 cursor-pointer ${t.backBtn}`;
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.className = `hidden md:hidden border-t px-4 pt-3 pb-5 space-y-2 ${t.mobileMenu}`;
+
+      // Renderizar Carrusel
+      renderCarousel(brand);
+
+      // Renderizar Servicios y Precios
+      document.getElementById('services-eyebrow').className = `text-xs font-bold uppercase tracking-[0.22em] block mb-2 ${t.eyebrow}`;
+      document.getElementById('services-eyebrow').textContent = brand.servicesEyebrow;
+
+      const sTitle = document.getElementById('services-title');
+      sTitle.className = `text-3xl sm:text-4xl tracking-tight ${brand.titleFontClass}`;
+      sTitle.textContent = brand.servicesTitle;
+
+      const sDesc = document.getElementById('services-desc');
+      sDesc.className = `mt-2.5 text-sm sm:text-base leading-relaxed ${t.mutedText}`;
+      sDesc.textContent = brand.servicesDesc;
+
+      const servicesGrid = document.getElementById('services-grid');
+      servicesGrid.innerHTML = brand.services.map(service => {
+        return `
+          <article class="rounded-2xl border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${t.cardBg}">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ${t.cardBadge}">
+                  Duración aprox: ${service.duration}
+                </span>
+                <span class="text-lg sm:text-xl font-extrabold whitespace-nowrap ${t.priceText}">
+                  ${service.price}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold mb-2">${service.name}</h3>
+              <p class="text-xs sm:text-sm leading-relaxed ${t.mutedText}">${service.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-current/10">
+              <a
+                href="#"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all ${t.cardBtn}"
+              >
+                <span>Consultar por este servicio</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Nota debajo de servicios
+      const noteBox = document.getElementById('services-note');
+      noteBox.className = `mt-8 p-4 sm:p-5 rounded-2xl text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${t.noteBox}`;
+      document.getElementById('services-note-text').textContent = brand.noteText;
+
+      const noteCta = document.getElementById('services-note-cta');
+      noteCta.className = `inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs shrink-0 transition-all ${t.noteCta}`;
+      noteCta.href = '#';
+
+      // Renderizar Galería
+      document.getElementById('gallery-eyebrow').className = `text-xs font-bold uppercase tracking-[0.22em] block mb-2 ${t.eyebrow}`;
+      const gTitle = document.getElementById('gallery-title');
+      gTitle.className = `text-3xl sm:text-4xl tracking-tight ${brand.titleFontClass}`;
+
+      const gLink = document.getElementById('gallery-social-link');
+      gLink.href = '#';
+      document.getElementById('gallery-social-text').textContent = `Ver más en ${brand.socials[0].label}`;
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      galleryGrid.innerHTML = brand.gallery.map(item => `
+        <figure class="group relative aspect-[4/5] rounded-2xl overflow-hidden ${t.galleryCard}">
+          <img
+            src="${item.image}"
+            alt="${item.title} - ${brand.name}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80';"
+            class="w-full h-full object-cover opacity-100 transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-3.5 sm:p-4">
+            <span class="text-[10px] uppercase tracking-widest text-white/75 font-semibold">${item.tag}</span>
+            <figcaption class="text-xs sm:text-sm font-bold text-white mt-0.5">${item.title}</figcaption>
+          </div>
+        </figure>
+      `).join('');
+
+      // Renderizar Horarios, Ubicación y Redes
+      document.getElementById('info-card').className = `rounded-3xl p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 ${t.infoCard}`;
+      document.getElementById('icon-clock').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
+      document.getElementById('icon-pin').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
+      document.getElementById('icon-social').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
+
+      document.getElementById('hours-list').innerHTML = brand.hours.map(h => `
+        <li class="${t.mutedText} flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      const addrEl = document.getElementById('location-address');
+      addrEl.className = `text-sm leading-relaxed mb-3 ${t.mutedText}`;
+      addrEl.textContent = brand.address;
+
+      document.getElementById('maps-btn').className = `inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all ${t.switchBtn}`;
+
+      const socialCopyEl = document.getElementById('social-copy');
+      socialCopyEl.className = `text-sm mb-3 ${t.mutedText}`;
+      socialCopyEl.textContent = brand.socialCopy;
+
+      document.getElementById('social-buttons').innerHTML = brand.socials.map(soc => `
+        <a
+          href="#"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all ${t.switchBtn}"
+        >
+          <span>${soc.label}</span>
+          <span>&nearr;</span>
+        </a>
+      `).join('');
+
+      // Footer
+      const footer = document.getElementById('landing-footer');
+      footer.className = `mt-auto border-t py-6 text-center text-xs ${t.footer}`;
+      document.getElementById('footer-brand-copy').textContent = `© 2026 ${brand.name} — Todos los derechos reservados.`;
+
+      // Volver arriba suavemente e iniciar autoplay
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startCarouselAutoplay();
+    }
+
+    // Volver a la pantalla principal (Index Dual)
+    function backToSelector() {
+      pauseCarousel();
+      closeMobileMenu();
+      document.getElementById('brand-landing').classList.add('hidden');
+      document.getElementById('floating-wpp').classList.add('hidden');
+      document.getElementById('dual-selector').classList.remove('hidden');
+      currentBrandKey = null;
+    }
+
+    // Alternar directamente entre Sugar y Valyria desde el header
+    function switchBrandDirectly() {
+      closeMobileMenu();
+      const target = currentBrandKey === 'sugar' ? 'valyria' : 'sugar';
+      openBrand(target);
+    }
+
+    // Control de menú hamburguesa en Mobile
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        menu.classList.add('mobile-menu-open');
+        btn.classList.add('burger-active');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.classList.add('hidden');
+        menu.classList.remove('mobile-menu-open');
+        btn.classList.remove('burger-active');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      menu.classList.add('hidden');
+      menu.classList.remove('mobile-menu-open');
+      btn.classList.remove('burger-active');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    // =====================================================================
+    // LÓGICA DEL CARRUSEL HERO (SLIDES, DOTS, AUTOPLAY Y SWIPE TÁCTIL)
+    // =====================================================================
+    function renderCarousel(brand) {
+      const track = document.getElementById('carousel-track');
+      const dotsContainer = document.getElementById('carousel-dots');
+
+      track.innerHTML = brand.slides.map((slide, idx) => {
+        const isSugar = brand.id === 'sugar';
+        const ctaClasses = isSugar
+          ? 'bg-[#D90429] hover:bg-[#9B001C] text-white shadow-lg shadow-rose-950/30'
+          : 'bg-[#F4F4F5] hover:bg-white text-[#09090B] shadow-lg shadow-black/50';
+
+        return `
+          <div
+            data-slide="${idx}"
+            style="background: ${slide.fallbackGradient};"
+            class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-out ${idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}"
+          >
+            <img
+              src="${slide.image}"
+              alt="${slide.title}"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80';"
+              class="w-full h-full object-cover object-center opacity-100"
+            />
+            <!-- Overlay adaptable según luminosidad de marca -->
+            <div class="absolute inset-0 ${slide.overlayClass || 'bg-gradient-to-t from-black/85 via-black/45 to-black/20'}"></div>
+
+            <!-- Contenido del Slide -->
+            <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-14 pb-14 sm:pb-16 max-w-3xl">
+              <span class="inline-block w-fit px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] bg-white/15 text-white backdrop-blur-md border border-white/20 mb-3">
+                ${slide.tag}
+              </span>
+              <h1 class="text-2xl sm:text-4xl md:text-5xl text-white leading-tight ${brand.titleFontClass}">
+                ${slide.title}
+              </h1>
+              <p class="mt-2.5 sm:mt-3.5 text-xs sm:text-base text-white/85 max-w-xl leading-relaxed">
+                ${slide.subtitle}
+              </p>
+              <div class="mt-5 sm:mt-7">
+                <a
+                  href="#"
+                  class="inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold transition-all ${ctaClasses}"
+                >
+                  <span>${slide.cta}</span>
+                  <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      dotsContainer.innerHTML = brand.slides.map((_, idx) => `
+        <button
+          type="button"
+          onclick="goToSlide(${idx})"
+          aria-label="Ir a diapositiva ${idx + 1}"
+          class="h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlideIndex ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/75'}"
+        ></button>
+      `).join('');
+    }
+
+    function updateSlideClasses() {
+      if (!currentBrandKey) return;
+      const slides = document.querySelectorAll('.carousel-slide');
+      const dots = document.querySelectorAll('#carousel-dots button');
+
+      slides.forEach((el, idx) => {
+        if (idx === currentSlideIndex) {
+          el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          el.classList.add('opacity-100', 'z-10');
+        } else {
+          el.classList.remove('opacity-100', 'z-10');
+          el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlideIndex) {
+          dot.className = 'h-2 w-7 rounded-full bg-white transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300 cursor-pointer';
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (!currentBrandKey) return;
+      const total = BRANDS[currentBrandKey].slides.length;
+      currentSlideIndex = (currentSlideIndex + 1) % total;
+      updateSlideClasses();
+    }
+
+    function prevSlide() {
+      if (!currentBrandKey) return;
+      const total = BRANDS[currentBrandKey].slides.length;
+      currentSlideIndex = (currentSlideIndex - 1 + total) % total;
+      updateSlideClasses();
+    }
+
+    function goToSlide(index) {
+      currentSlideIndex = index;
+      updateSlideClasses();
+    }
+
+    function startCarouselAutoplay() {
+      pauseCarousel();
+      carouselInterval = setInterval(nextSlide, 5500);
+    }
+
+    function pauseCarousel() {
+      if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
+      }
+    }
+
+    function resumeCarousel() {
+      if (currentBrandKey && !carouselInterval) {
+        startCarouselAutoplay();
+      }
+    }
+
+    // Soporte para gestos táctiles (Swipe izquierda / derecha en Mobile)
+    (function setupTouchSwipe() {
+      const carouselEl = document.getElementById('hero-carousel');
+      let touchStartX = 0;
+      let touchEndX = 0;
+
+      carouselEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        pauseCarousel();
+      }, { passive: true });
+
+      carouselEl.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 45) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+        resumeCarousel();
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
