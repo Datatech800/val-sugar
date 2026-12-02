@@ -3,41 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sugar Nails & Valyria Nails | Estudio de Manicura</title>
-  <meta name="description" content="Estudio de diseño de uñas y manicura profesional. Elegí tu experiencia: Sugar Nails o Valyria Nails." />
+  <title>V &amp; S Nail Studio · Mar del Plata</title>
 
-  <!-- Google Fonts: Playfair Display, Cinzel & Plus Jakarta Sans -->
+  <!-- Fontshare: Boska (Exclusivo para el Logo) -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&display=swap" rel="stylesheet" />
+
+  <!-- Google Fonts: Cinzel (Títulos) y Plus Jakarta Sans (Interfaz y Cuerpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            sugar: ['"Playfair Display"', 'serif'],
-            valyria: ['"Cinzel"', 'serif'],
+            logo: ['Boska', 'Georgia', 'serif'],
+            title: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
           },
           colors: {
-            sugar: {
-              bg: '#FFFFFF',
-              soft: '#FFF1F3',
-              border: '#FECDD3',
-              cherry: '#D90429',
-              dark: '#9B001C',
-              ink: '#1F1216',
-            },
-            valyria: {
-              bg: '#141417',
-              card: '#1C1C21',
-              elevated: '#24242A',
-              border: '#2F2F37',
-              silver: '#B4B4BE',
-              smoke: '#F4F4F6',
+            studio: {
+              bg: '#FAF8F8',
+              surface: '#F3F1F3',
+              charcoal: '#141417',
+              charcoalSoft: '#1E1E24',
+              garnet: '#7F1D2E',
+              garnetHover: '#631523',
+              garnetSoft: '#FDF4F5',
+              garnetBorder: '#E8C5CB',
+              line: '#E4E2E6',
+              muted: '#57555E',
             }
           }
         }
@@ -46,895 +45,1814 @@
   </script>
 
   <style>
-    /* Estilos de transiciones y detalles visuales personalizados */
-    * {
-      -webkit-tap-highlight-color: transparent;
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F8;
+      color: #141417;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .split-panel {
-      transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, background-color 0.35s ease;
+    /* Boska exclusivamente para el logotipo */
+    .font-brand-logo {
+      font-family: 'Boska', Georgia, serif;
+      font-style: normal;
     }
 
-    @media (min-width: 768px) {
-      .split-container:hover .split-panel {
-        flex: 0.92;
-      }
-      .split-container .split-panel:hover {
-        flex: 1.08;
-      }
+    /* Cinzel sin cursivas para todos los títulos */
+    .font-section-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-style: normal;
     }
 
-    /* Animación de entrada de la landing */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Estilo Glassmorphism para el modal de perfil de usuario */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 24px 48px rgba(20, 20, 23, 0.16);
     }
 
-    .animate-landing {
-      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Pulso sutil para el botón flotante de WhatsApp */
-    @keyframes softPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-    .wpp-float-btn:hover {
-      animation: softPulse 1.5s infinite ease-in-out;
-    }
-
-    /* Animación de barras para el botón hamburguesa */
+    /* Botón hamburguesa animado */
     .burger-line {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, width 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, width 0.25s ease;
       transform-origin: center;
     }
-    .burger-active .burger-line-1 {
-      width: 1.125rem;
+    .burger-active .line-1 {
       transform: translateY(5.5px) rotate(45deg);
     }
-    .burger-active .burger-line-2 {
+    .burger-active .line-2 {
       opacity: 0;
-      transform: scaleX(0);
+      width: 0;
     }
-    .burger-active .burger-line-3 {
-      width: 1.125rem;
+    .burger-active .line-3 {
       transform: translateY(-5.5px) rotate(-45deg);
     }
 
-    /* Animación suave de despliegue para menú mobile */
-    @keyframes menuDrop {
-      from {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Transición sutil en fotos de especialistas */
+    .specialist-photo img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .mobile-menu-open {
-      animation: menuDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .specialist-photo:hover img {
+      transform: scale(1.03);
+    }
+
+    /* Scrollbar limpio para selector de fechas en mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900 overflow-x-hidden">
+<body class="bg-studio-bg text-studio-charcoal selection:bg-studio-garnet selection:text-white">
 
-  <!-- ===================================================================== -->
-  <!-- 1. PANTALLA PRINCIPAL (INDEX - SOLO SELECTOR DUAL 50/50)              -->
-  <!-- ===================================================================== -->
-  <main id="dual-selector" class="split-container fixed inset-0 z-40 flex flex-col md:flex-row w-full h-[100dvh] overflow-hidden">
-
-    <!-- MITAD 1: SUGAR NAILS (Luminosa, Blanco + Rojo Cherry + Cerezas) -->
-    <section
-      id="select-sugar"
-      role="button"
-      tabindex="0"
-      aria-label="Ingresar a Sugar Nails"
-      onclick="openBrand('sugar')"
-      onkeydown="if(event.key==='Enter' || event.key===' ') openBrand('sugar')"
-      class="split-panel group relative flex-1 h-1/2 md:h-full w-full md:w-1/2 bg-sugar-bg hover:bg-sugar-soft/70 border-b md:border-b-0 md:border-r border-rose-200 flex flex-col items-center justify-center px-6 py-6 cursor-pointer select-none overflow-hidden"
-    >
-      <!-- Decoración sutil de fondo -->
-      <div class="pointer-events-none absolute -top-16 -left-16 w-48 h-48 md:w-72 md:h-72 rounded-full bg-rose-100/70 blur-2xl transition-transform duration-500 group-hover:scale-110"></div>
-      <div class="pointer-events-none absolute -bottom-16 -right-12 w-44 h-44 md:w-64 md:h-64 rounded-full bg-red-50 blur-2xl"></div>
-
-      <div class="relative z-10 flex flex-col items-center text-center max-w-sm">
-        <!-- Ícono SVG minimalista de cerezas -->
-        <div class="mb-3 md:mb-5 w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-sugar-soft border border-sugar-border flex items-center justify-center shadow-sm transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3">
-          <svg class="w-7 h-7 md:w-9 md:h-9 text-sugar-cherry" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <!-- Tallos curvos -->
-            <path d="M16 28C17 19 22 12 31 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-            <path d="M32 31C31 21 30 14 31 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-            <!-- Hoja delicada -->
-            <path d="M31 8C35 7 39 9 40 13C36 14 32 12 31 8Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <!-- Cereza izquierda -->
-            <circle cx="15" cy="33" r="7" fill="currentColor"/>
-            <path d="M12.5 30.5C13.2 29.5 14.3 29 15.5 29" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Cereza derecha -->
-            <circle cx="32" cy="35" r="7" fill="currentColor"/>
-            <path d="M29.5 32.5C30.2 31.5 31.3 31 32.5 31" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <h1 class="font-sugar text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-sugar-cherry">
-          Sugar Nails
-        </h1>
-
-        <p class="mt-2.5 md:mt-3.5 text-xs sm:text-sm md:text-base text-neutral-600 leading-relaxed">
-          Manicura profesional, semipermanente, capping y diseños personalizados con terminación impecable.
-        </p>
-
-        <span class="mt-4 md:mt-7 inline-flex items-center gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full bg-sugar-cherry text-white text-xs sm:text-sm font-semibold shadow-md shadow-rose-500/20 transition-all duration-300 group-hover:bg-sugar-dark group-hover:shadow-lg group-hover:shadow-rose-500/30">
-          <span>Ingresar a Sugar Nails</span>
-          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+  <!-- =====================================================================
+       1. HEADER STICKY MINIMALISTA
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-studio-bg/92 backdrop-blur-md border-b border-studio-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 sm:h-20 flex items-center justify-between py-3.5">
+      
+      <!-- Logo en Boska -->
+      <a href="#" class="flex items-center gap-3 focus:outline-none">
+        <span class="w-8 h-8 rounded-full bg-studio-charcoal text-white flex items-center justify-center font-brand-logo text-sm tracking-tight">
+          V&amp;S
         </span>
-      </div>
-    </section>
+        <div class="flex flex-col">
+          <span class="font-brand-logo text-xl sm:text-2xl font-bold tracking-tight leading-none text-studio-charcoal">
+            V &amp; S Nail Studio
+          </span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-studio-muted mt-1">
+            Mar del Plata
+          </span>
+        </div>
+      </a>
 
-    <!-- MITAD 2: VALYRIA NAILS (Oscura Refinada, Carbón Profundo + Plata/Blanco) -->
-    <section
-      id="select-valyria"
-      role="button"
-      tabindex="0"
-      aria-label="Ingresar a Valyria Nails"
-      onclick="openBrand('valyria')"
-      onkeydown="if(event.key==='Enter' || event.key===' ') openBrand('valyria')"
-      class="split-panel group relative flex-1 h-1/2 md:h-full w-full md:w-1/2 bg-valyria-bg hover:bg-[#19191E] flex flex-col items-center justify-center px-6 py-6 cursor-pointer select-none overflow-hidden"
-    >
-      <!-- Resplandor metálico sutil -->
-      <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 md:w-72 md:h-72 rounded-full bg-zinc-700/20 blur-3xl transition-transform duration-500 group-hover:scale-110"></div>
-      <div class="pointer-events-none absolute -bottom-16 -left-12 w-44 h-44 md:w-64 md:h-64 rounded-full bg-zinc-800/40 blur-2xl"></div>
+      <!-- Navegación Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-studio-muted">
+        <a href="#como-reservar" class="hover:text-studio-charcoal transition-colors">Cómo reservar</a>
+        <a href="#especialistas" class="hover:text-studio-charcoal transition-colors">Especialistas</a>
+        <a href="#servicios" class="hover:text-studio-charcoal transition-colors">Servicios</a>
+        <a href="#turnos" class="hover:text-studio-charcoal transition-colors">Turnos</a>
+      </nav>
 
-      <div class="relative z-10 flex flex-col items-center text-center max-w-sm">
-        <!-- Ornamento lineal refinado en SVG -->
-        <div class="mb-3 md:mb-5 w-12 h-12 md:w-16 md:h-16 rounded-2xl bg-valyria-card border border-[#525263] flex items-center justify-center shadow-inner transition-transform duration-300 group-hover:-translate-y-1">
-          <svg class="w-7 h-7 md:w-9 md:h-9 text-valyria-smoke" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M24 4L27.2 20.8L44 24L27.2 27.2L24 44L20.8 27.2L4 24L20.8 20.8L24 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M24 12L25.8 22.2L36 24L25.8 25.8L24 36L22.2 25.8L12 24L22.2 22.2L24 12Z" fill="currentColor" fill-opacity="0.15"/>
-            <circle cx="24" cy="24" r="2.2" fill="currentColor"/>
-          </svg>
+      <!-- Esquina Derecha: Botón "Iniciar sesión" + "Registrarme" o Ícono de Usuario Logueado -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        
+        <!-- Estado No Logueado: Iniciar sesión + Registrarme -->
+        <div id="header-auth-buttons" class="flex items-center gap-1.5 sm:gap-2.5">
+          <button
+            id="header-login-btn"
+            type="button"
+            onclick="openLoginModal()"
+            class="inline-flex items-center justify-center rounded-full border border-studio-charcoal/25 hover:border-studio-charcoal bg-white/80 hover:bg-white text-studio-charcoal text-[11px] sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 transition-all duration-200 active:scale-95"
+          >
+            Iniciar sesión
+          </button>
+
+          <button
+            id="header-register-btn"
+            type="button"
+            onclick="openRegisterModal()"
+            class="inline-flex items-center gap-1.5 rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white text-[11px] sm:text-sm font-semibold px-3.5 sm:px-5 py-2 sm:py-2.5 transition-all duration-200 active:scale-95 shadow-sm"
+          >
+            <svg class="hidden sm:block w-4 h-4 text-zinc-200" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+            <span>Registrarme</span>
+          </button>
         </div>
 
-        <h2 class="font-valyria text-3xl sm:text-4xl md:text-[2.75rem] lg:text-5xl font-bold tracking-wider text-valyria-smoke">
-          Valyria Nails
-        </h2>
-
-        <p class="mt-2.5 md:mt-3.5 text-xs sm:text-sm md:text-base text-valyria-silver leading-relaxed">
-          Nail art de autor, efectos cromados, estructuras esculpidas y detalles a medida.
-        </p>
-
-        <span class="mt-4 md:mt-7 inline-flex items-center gap-2 px-5 py-2.5 md:px-7 md:py-3.5 rounded-full bg-valyria-smoke text-valyria-bg text-xs sm:text-sm font-semibold shadow-md shadow-black/50 transition-all duration-300 group-hover:bg-white group-hover:shadow-lg group-hover:shadow-white/15">
-          <span>Ingresar a Valyria Nails</span>
-          <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        <!-- Estado Logueado (Ícono circular de usuario) -->
+        <button
+          id="header-user-btn"
+          type="button"
+          onclick="openUserProfileModal()"
+          aria-label="Abrir perfil de usuario"
+          title="Mi cuenta"
+          class="hidden relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white items-center justify-center transition-all duration-200 active:scale-95 shadow-sm focus:outline-none focus:ring-2 focus:ring-studio-garnet/40"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
           </svg>
-        </span>
-      </div>
-    </section>
+          <span class="absolute top-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-studio-bg"></span>
+        </button>
 
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- 2. CONTENEDOR DE LANDING INDIVIDUAL (DINÁMICO SEGÚN MARCA ELEGIDA)    -->
-  <!-- ===================================================================== -->
-  <div id="brand-landing" class="hidden min-h-screen flex flex-col">
-
-    <!-- A. HEADER STICKY MOBILE-FIRST -->
-    <header id="landing-header" class="sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-300">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 md:h-20 flex items-center justify-between gap-3">
-
-        <!-- Logo + Nombre de marca (sin subtítulos) -->
-        <a href="#top" class="flex items-center gap-2.5 focus:outline-none min-w-0">
-          <span id="header-logo-icon" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"></span>
-          <span id="header-brand-title" class="text-lg sm:text-2xl leading-none truncate"></span>
-        </a>
-
-        <!-- Navegación Desktop -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-          <a href="#servicios" class="nav-link transition-opacity hover:opacity-75">Servicios y Precios</a>
-          <a href="#galeria" class="nav-link transition-opacity hover:opacity-75">Galería</a>
-          <a href="#ubicacion" class="nav-link transition-opacity hover:opacity-75">Horarios y Ubicación</a>
-        </nav>
-
-        <!-- Acciones derecha: Cambiar Marca + Inicio + Menú Mobile -->
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Botón estilizado para alternar entre marcas -->
-          <button
-            type="button"
-            onclick="switchBrandDirectly()"
-            id="switch-brand-btn"
-            class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-full text-xs font-semibold border shadow-sm active:scale-95 transition-all duration-200 flex items-center gap-1.5 cursor-pointer"
-            title="Cambiar entre Sugar Nails y Valyria Nails"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-            </svg>
-            <span id="switch-brand-label" class="whitespace-nowrap">Cambiar</span>
-          </button>
-
-          <!-- Botón volver al inicio dual -->
-          <button
-            type="button"
-            onclick="backToSelector()"
-            id="back-index-btn"
-            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border shadow-sm active:scale-95 inline-flex items-center justify-center transition-all duration-200 cursor-pointer"
-            title="Volver al selector principal"
-            aria-label="Volver al selector principal"
-          >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-          </button>
-
-          <!-- Hamburguesa Mobile estilizada -->
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            onclick="toggleMobileMenu()"
-            class="md:hidden w-9 h-9 rounded-full border shadow-sm flex flex-col items-center justify-center gap-[3.5px] transition-all duration-300 active:scale-90 cursor-pointer"
-            aria-label="Abrir menú de navegación"
-            aria-expanded="false"
-          >
-            <span class="burger-line burger-line-1 block w-4 h-[1.8px] rounded-full bg-current"></span>
-            <span class="burger-line burger-line-2 block w-4 h-[1.8px] rounded-full bg-current"></span>
-            <span class="burger-line burger-line-3 block w-3 h-[1.8px] rounded-full bg-current self-end mr-[9px]"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Menú Desplegable Mobile -->
-      <div id="mobile-menu" class="hidden md:hidden border-t px-4 pt-3 pb-5 space-y-2">
-        <a href="#servicios" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Servicios y Precios</a>
-        <a href="#galeria" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Galería de Trabajos</a>
-        <a href="#ubicacion" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-medium">Horarios y Ubicación</a>
-        <button type="button" onclick="closeMobileMenu(); backToSelector();" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold opacity-80 flex items-center gap-2">
-          <span>&larr; Volver a pantalla dividida (Inicio)</span>
+        <!-- Botón Menú Mobile -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          onclick="toggleMobileMenu()"
+          class="md:hidden w-10 h-10 rounded-full border border-studio-line bg-white flex flex-col items-center justify-center gap-[4px] active:scale-95 transition-transform"
+        >
+          <span class="burger-line line-1 w-4 h-[1.5px] bg-studio-charcoal block"></span>
+          <span class="burger-line line-2 w-3 h-[1.5px] bg-studio-garnet block self-end mr-[11px]"></span>
+          <span class="burger-line line-3 w-4 h-[1.5px] bg-studio-charcoal block"></span>
         </button>
       </div>
-    </header>
+    </div>
 
-    <!-- B. HERO TIPO CARRUSEL INTERACTIVO (SWIPE + FLECHAS + INDICADORES) -->
-    <section id="top" class="relative w-full">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-8 md:pt-8 md:pb-12">
-        <div
-          id="hero-carousel"
-          class="relative w-full h-[430px] sm:h-[470px] md:h-[520px] rounded-3xl overflow-hidden shadow-xl select-none"
-          onmouseenter="pauseCarousel()"
-          onmouseleave="resumeCarousel()"
-        >
-          <!-- Contenedor de Slides inyectados por JS -->
-          <div id="carousel-track" class="w-full h-full relative"></div>
+    <!-- Menú Desplegable Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-studio-line bg-studio-bg px-5 py-5">
+      <nav class="flex flex-col divide-y divide-studio-line text-sm font-medium">
+        <a href="#como-reservar" onclick="closeMobileMenu()" class="py-3 flex items-center justify-between text-studio-charcoal">
+          <span>Cómo reservar</span>
+        </a>
+        <a href="#especialistas" onclick="closeMobileMenu()" class="py-3 flex items-center justify-between text-studio-charcoal">
+          <span>Nuestras especialistas</span>
+        </a>
+        <a href="#servicios" onclick="closeMobileMenu()" class="py-3 flex items-center justify-between text-studio-charcoal">
+          <span>Servicios y precios</span>
+        </a>
+        <a href="#turnos" onclick="closeMobileMenu()" class="py-3 flex items-center justify-between text-studio-charcoal">
+          <span>Reservá tu turno</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
-          <!-- Flecha Anterior -->
-          <button
-            type="button"
-            onclick="prevSlide()"
-            aria-label="Diapositiva anterior"
-            class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
-            </svg>
-          </button>
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (Cinzel sin cursivas)
+         ===================================================================== -->
+    <section class="border-b border-studio-line">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20 lg:py-28">
+        <div class="max-w-3xl space-y-6 sm:space-y-8">
+          
+          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] text-studio-garnet">
+            MAR DEL PLATA · CÓRDOBA 2349
+          </p>
 
-          <!-- Flecha Siguiente -->
-          <button
-            type="button"
-            onclick="nextSlide()"
-            aria-label="Diapositiva siguiente"
-            class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/35 hover:bg-black/60 text-white backdrop-blur-md border border-white/20 flex items-center justify-center transition-all cursor-pointer"
-          >
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-            </svg>
-          </button>
+          <h1 class="font-section-title text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight leading-[1.12] text-studio-charcoal">
+            Diseño y cuidado de uñas con precisión profesional
+          </h1>
 
-          <!-- Indicadores (Puntos inferiores) -->
-          <div id="carousel-dots" class="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md"></div>
-        </div>
-      </div>
-    </section>
+          <p class="text-base sm:text-lg text-studio-muted max-w-2xl leading-relaxed">
+            Unimos el trabajo de Valyria y Sugar en un espacio dedicado a la manicuría integral, el fortalecimiento de la uña natural y las técnicas avanzadas de estructura.
+          </p>
 
-    <!-- C. SECCIÓN DE SERVICIOS CON PRECIOS EN PESOS ($ ARS) -->
-    <section id="servicios" class="py-10 md:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-2xl mb-8 md:mb-12">
-          <span id="services-eyebrow" class="text-xs font-bold uppercase tracking-[0.22em] block mb-2"></span>
-          <h2 id="services-title" class="text-3xl sm:text-4xl font-bold tracking-tight"></h2>
-          <p id="services-desc" class="mt-2.5 text-sm sm:text-base leading-relaxed"></p>
-        </div>
-
-        <!-- Grilla Responsiva de Servicios -->
-        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"></div>
-
-        <!-- Nota aclaratoria de turnos -->
-        <div id="services-note" class="mt-8 p-4 sm:p-5 rounded-2xl border text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <p id="services-note-text"></p>
-          <a id="services-note-cta" href="#" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-semibold text-xs shrink-0 transition-all">
-            <span>Consultar disponibilidad</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- D. GALERÍA DE TRABAJOS DESTACADOS -->
-    <section id="galeria" class="py-10 md:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span id="gallery-eyebrow" class="text-xs font-bold uppercase tracking-[0.22em] block mb-2">Portafolio</span>
-            <h2 id="gallery-title" class="text-3xl sm:text-4xl font-bold tracking-tight">Trabajos Recientes</h2>
-          </div>
-          <a id="gallery-social-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold underline underline-offset-4">
-            <span id="gallery-social-text">Ver más diseños en Instagram</span>
-            <span>&nearr;</span>
-          </a>
-        </div>
-
-        <!-- Grilla 2x2 en Mobile / 4 columnas en Desktop -->
-        <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"></div>
-      </div>
-    </section>
-
-    <!-- E. HORARIOS, UBICACIÓN COMPARTIDA Y REDES SOCIALES -->
-    <section id="ubicacion" class="py-10 md:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div id="info-card" class="rounded-3xl border p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-
-          <!-- Columna 1: Horarios -->
-          <div>
-            <div class="flex items-center gap-2.5 mb-3">
-              <span id="icon-clock" class="w-9 h-9 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold">Horarios de Atención</h3>
-            </div>
-            <ul id="hours-list" class="space-y-2 text-sm"></ul>
-          </div>
-
-          <!-- Columna 2: Ubicación del Salón -->
-          <div>
-            <div class="flex items-center gap-2.5 mb-3">
-              <span id="icon-pin" class="w-9 h-9 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold">Ubicación</h3>
-            </div>
-            <p id="location-address" class="text-sm leading-relaxed mb-3"></p>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
             <a
-              href="#"
-              id="maps-btn"
-              class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all"
+              href="#turnos"
+              class="inline-flex items-center justify-center gap-2.5 rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white font-semibold text-sm sm:text-base px-7 py-3.5 transition-all duration-200 active:scale-[0.98] shadow-sm"
             >
-              <span>Ver en Google Maps</span>
-              <span>&nearr;</span>
+              <span>Reservar turno</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#servicios"
+              class="inline-flex items-center justify-center rounded-full border border-studio-charcoal/25 hover:border-studio-charcoal text-studio-charcoal font-medium text-sm sm:text-base px-7 py-3.5 transition-colors"
+            >
+              Ver servicios
             </a>
           </div>
 
-          <!-- Columna 3: Redes y Contacto Directo -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SECCIÓN 1: "¿CÓMO SACO UN TURNO?" (Directamente debajo del Hero)
+         ===================================================================== -->
+    <section id="como-reservar" class="border-b border-studio-line bg-studio-surface/65">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-studio-line">
           <div>
-            <div class="flex items-center gap-2.5 mb-3">
-              <span id="icon-social" class="w-9 h-9 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
-                </svg>
-              </span>
-              <h3 class="text-lg font-bold">Redes Oficiales</h3>
-            </div>
-            <p id="social-copy" class="text-sm mb-3"></p>
-            <div id="social-buttons" class="flex flex-wrap gap-2.5"></div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-studio-garnet mb-2">
+              Proceso simple
+            </p>
+            <h2 class="font-section-title text-2xl sm:text-4xl font-semibold tracking-tight text-studio-charcoal">
+              ¿Cómo saco un turno?
+            </h2>
           </div>
+          <p class="text-sm text-studio-muted max-w-md">
+            Sin contraseñas ni pasos innecesarios. Solo con tus datos básicos habilitás tu reserva en segundos.
+          </p>
+        </div>
+
+        <!-- 3 Pasos Editoriales sin cards pesadas -->
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-studio-line">
+          
+          <!-- Paso 01 -->
+          <div class="py-8 md:py-10 md:pr-8">
+            <span class="font-section-title text-3xl sm:text-4xl font-semibold text-studio-garnet block mb-3">01</span>
+            <h3 class="font-section-title text-lg font-semibold text-studio-charcoal mb-2">
+              Registrate en segundos
+            </h3>
+            <p class="text-sm text-studio-muted leading-relaxed">
+              Solo necesitás ingresar tu nombre y número de celular para habilitar tu reserva.
+            </p>
+          </div>
+
+          <!-- Paso 02 -->
+          <div class="py-8 md:py-10 md:px-8">
+            <span class="font-section-title text-3xl sm:text-4xl font-semibold text-studio-charcoal block mb-3">02</span>
+            <h3 class="font-section-title text-lg font-semibold text-studio-charcoal mb-2">
+              Elegí servicio y especialista
+            </h3>
+            <p class="text-sm text-studio-muted leading-relaxed">
+              Seleccioná el tratamiento que buscás y elegí entre Valyria o Sugar (o el servicio exclusivo correspondiente).
+            </p>
+          </div>
+
+          <!-- Paso 03 -->
+          <div class="py-8 md:py-10 md:pl-8">
+            <span class="font-section-title text-3xl sm:text-4xl font-semibold text-studio-garnet block mb-3">03</span>
+            <h3 class="font-section-title text-lg font-semibold text-studio-charcoal mb-2">
+              Confirmá día y horario
+            </h3>
+            <p class="text-sm text-studio-muted leading-relaxed">
+              Elegí la fecha y la franja horaria disponible dentro de las próximas semanas y tu turno queda registrado al instante.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Acción sutil para registrarse o iniciar sesión si aún no inició sesión -->
+        <div id="how-to-register-bar" class="pt-6 border-t border-studio-line flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-xs sm:text-sm text-studio-muted">
+            ¿Todavía no iniciaste sesión para reservar tu lugar?
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onclick="openLoginModal()"
+              class="text-xs sm:text-sm font-semibold text-studio-charcoal hover:text-studio-garnet transition-colors underline underline-offset-4"
+            >
+              Ya tengo cuenta (Iniciar sesión)
+            </button>
+            <button
+              type="button"
+              onclick="openRegisterModal()"
+              class="text-xs sm:text-sm font-semibold text-studio-garnet hover:text-studio-garnetHover transition-colors underline underline-offset-4"
+            >
+              Registrarme por primera vez
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECCIÓN 2: "NUESTRAS ESPECIALISTAS" (2 Cards con fotos sin rostro)
+         ===================================================================== -->
+    <section id="especialistas" class="border-b border-studio-line">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        
+        <div class="max-w-2xl mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-studio-garnet mb-2">
+            Equipo profesional
+          </p>
+          <h2 class="font-section-title text-2xl sm:text-4xl font-semibold tracking-tight text-studio-charcoal">
+            Nuestras Especialistas
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          
+          <!-- Card Especialista 1: Valyria -->
+          <article class="rounded-2xl border border-studio-line bg-white overflow-hidden flex flex-col justify-between transition-colors hover:border-studio-charcoal/40">
+            <div>
+              <div class="specialist-photo aspect-[16/10] bg-studio-surface overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85"
+                  alt="Trabajo de manicuría y estructura en manos realizado por Valyria"
+                  class="w-full h-full object-cover object-center"
+                  onerror="handleImageFallback(this, 'Valyria · Manicuría y Estructura', '#141417')"
+                />
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-section-title text-2xl font-semibold text-studio-charcoal">
+                    Valyria
+                  </h3>
+                  <span class="text-xs font-medium text-studio-muted bg-studio-surface px-3 py-1 rounded-full">
+                    6 servicios disponibles
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base text-studio-muted leading-relaxed">
+                  Especialista en estructura, esculpidas y nail art en relieve. Realiza tanto servicios clásicos como técnicas avanzadas exclusivas.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
+              <button
+                type="button"
+                onclick="selectSpecialistAndScroll('Valyria')"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-studio-charcoal hover:text-studio-garnet transition-colors"
+              >
+                <span>Reservar turno con Valyria</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card Especialista 2: Sugar -->
+          <article class="rounded-2xl border border-studio-line bg-white overflow-hidden flex flex-col justify-between transition-colors hover:border-studio-charcoal/40">
+            <div>
+              <div class="specialist-photo aspect-[16/10] bg-studio-surface overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=85"
+                  alt="Trabajo de esmaltado y cuidado de uñas en manos realizado por Sugar"
+                  class="w-full h-full object-cover object-center"
+                  onerror="handleImageFallback(this, 'Sugar · Cuidado y Esmaltado', '#7F1D2E')"
+                />
+              </div>
+
+              <div class="p-6 sm:p-8 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-section-title text-2xl font-semibold text-studio-charcoal">
+                    Sugar
+                  </h3>
+                  <span class="text-xs font-medium text-studio-muted bg-studio-surface px-3 py-1 rounded-full">
+                    4 servicios disponibles
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base text-studio-muted leading-relaxed">
+                  Especialista en esmaltado semipermanente, capping y cuidado integral de uña natural con terminaciones prolijas y duraderas.
+                </p>
+              </div>
+            </div>
+
+            <div class="px-6 sm:px-8 pb-6 sm:pb-8 pt-2">
+              <button
+                type="button"
+                onclick="selectSpecialistAndScroll('Sugar')"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-studio-charcoal hover:text-studio-garnet transition-colors"
+              >
+                <span>Reservar turno con Sugar</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </article>
 
         </div>
       </div>
     </section>
 
-    <!-- FOOTER COMPACTO -->
-    <footer id="landing-footer" class="mt-auto border-t py-6 text-center text-xs">
-      <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p id="footer-brand-copy"></p>
-        <p class="opacity-70">Diseño web por <span class="font-semibold">Stroitel Digital</span></p>
-      </div>
-    </footer>
+    <!-- =====================================================================
+         5. SECCIÓN 3: "SERVICIOS Y PRECIOS" (Lista editorial sin exceso de cards)
+         ===================================================================== -->
+    <section id="servicios" class="border-b border-studio-line bg-studio-surface/40">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-studio-line">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-studio-garnet mb-2">
+              Catálogo unificado
+            </p>
+            <h2 class="font-section-title text-2xl sm:text-4xl font-semibold tracking-tight text-studio-charcoal">
+              Servicios y Precios
+            </h2>
+          </div>
 
+          <!-- Filtros Interactivos -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar servicios">
+            <button
+              type="button"
+              data-filter="all"
+              onclick="filterServices('all')"
+              class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-studio-charcoal text-white transition-all"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              data-filter="shared"
+              onclick="filterServices('shared')"
+              class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal transition-all"
+            >
+              Valyria y Sugar
+            </button>
+            <button
+              type="button"
+              data-filter="exclusive"
+              onclick="filterServices('exclusive')"
+              class="service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-studio-line bg-white text-studio-charcoal hover:border-studio-garnet transition-all"
+            >
+              Exclusivo Valyria
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista Editorial con divisores finos -->
+        <div id="services-list" class="divide-y divide-studio-line">
+          <!-- Renderizado dinámicamente desde SERVICES -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECCIÓN 4: "RESERVÁ TU TURNO" (Sistema Interactivo de Turnos)
+         ===================================================================== -->
+    <section id="turnos" class="border-b border-studio-line">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        
+        <div class="pb-8 border-b border-studio-line">
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-studio-garnet mb-2">
+            Agenda online
+          </p>
+          <h2 class="font-section-title text-2xl sm:text-4xl font-semibold tracking-tight text-studio-charcoal">
+            Reservá tu Turno
+          </h2>
+          <p class="text-sm sm:text-base text-studio-muted mt-2">
+            Seleccioná el tratamiento, la especialista y el horario disponible dentro de las próximas semanas.
+          </p>
+        </div>
+
+        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="divide-y divide-studio-line">
+          
+          <!-- Paso 1: Servicio -->
+          <div class="py-7 sm:py-8 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="booking-service-select" class="font-section-title text-base sm:text-lg font-semibold text-studio-charcoal">
+                1. Seleccioná el servicio
+              </label>
+              <span id="booking-selected-price" class="font-section-title text-lg sm:text-xl font-bold text-studio-garnet">
+                $15.000
+              </span>
+            </div>
+
+            <select
+              id="booking-service-select"
+              onchange="onBookingServiceChange()"
+              class="w-full rounded-xl border border-studio-line bg-white px-4 py-3.5 text-sm sm:text-base font-medium text-studio-charcoal focus:outline-none focus:border-studio-charcoal"
+            >
+              <!-- Opciones cargadas dinámicamente -->
+            </select>
+
+            <p id="booking-service-desc" class="text-xs sm:text-sm text-studio-muted">
+              Limado, preparación de cutículas y color uniforme de larga duración.
+            </p>
+          </div>
+
+          <!-- Paso 2: Especialista -->
+          <div class="py-7 sm:py-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-section-title text-base sm:text-lg font-semibold text-studio-charcoal">
+                2. Elegí especialista
+              </span>
+              <span id="booking-exclusive-pill" class="hidden text-xs font-semibold text-studio-garnet bg-studio-garnetSoft border border-studio-garnetBorder px-3 py-1 rounded-full">
+                Exclusivo Valyria
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <button
+                type="button"
+                id="choice-valyria"
+                onclick="setBookingSpecialist('Valyria')"
+                class="flex items-center justify-between rounded-xl border px-5 py-4 text-left transition-all"
+              >
+                <div>
+                  <span class="block font-section-title text-base font-semibold">Valyria</span>
+                  <span class="block text-xs opacity-80 mt-0.5">Todos los servicios y técnicas exclusivas</span>
+                </div>
+                <span id="dot-valyria" class="w-3 h-3 rounded-full border"></span>
+              </button>
+
+              <button
+                type="button"
+                id="choice-sugar"
+                onclick="setBookingSpecialist('Sugar')"
+                class="flex items-center justify-between rounded-xl border px-5 py-4 text-left transition-all"
+              >
+                <div>
+                  <span class="block font-section-title text-base font-semibold">Sugar</span>
+                  <span class="block text-xs opacity-80 mt-0.5">Semipermanente, capping, soft gel y spa</span>
+                </div>
+                <span id="dot-sugar" class="w-3 h-3 rounded-full border"></span>
+              </button>
+            </div>
+
+            <!-- Nota informativa cuando se elige servicio exclusivo de Valyria -->
+            <p id="exclusive-specialist-notice" class="hidden text-xs sm:text-sm text-studio-garnet bg-studio-garnetSoft border border-studio-garnetBorder rounded-xl px-4 py-3">
+              Este servicio es realizado exclusivamente por Valyria.
+            </p>
+          </div>
+
+          <!-- Paso 3: Fecha (Próximas +2 semanas: 16 fechas disponibles) -->
+          <div class="py-7 sm:py-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-section-title text-base sm:text-lg font-semibold text-studio-charcoal">
+                3. Elegí la fecha
+              </span>
+              <span class="text-xs text-studio-muted">Próximas 3 semanas · Martes a Sábado</span>
+            </div>
+
+            <div
+              id="booking-dates-grid"
+              class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"
+              role="radiogroup"
+              aria-label="Seleccionar fecha de turno"
+            >
+              <!-- 16 fechas generadas dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Paso 4: Horario -->
+          <div class="py-7 sm:py-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-section-title text-base sm:text-lg font-semibold text-studio-charcoal">
+                4. Elegí el horario
+              </span>
+              <span id="booking-summary-datetime" class="text-xs font-medium text-studio-muted"></span>
+            </div>
+
+            <div
+              id="booking-times-grid"
+              class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-2.5"
+              role="radiogroup"
+              aria-label="Seleccionar horario de turno"
+            >
+              <!-- Horarios generados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Paso 5: Confirmación de Datos del Cliente -->
+          <div class="pt-7 sm:pt-8 space-y-5">
+            <span class="block font-section-title text-base sm:text-lg font-semibold text-studio-charcoal">
+              5. Tus datos para confirmar
+            </span>
+
+            <!-- Vista cuando YA está logueado en sessionStorage -->
+            <div id="booking-logged-in-box" class="hidden rounded-2xl border border-studio-line bg-studio-surface/70 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-studio-muted">Sesión iniciada como</p>
+                <p id="booking-user-display-name" class="font-semibold text-base text-studio-charcoal mt-0.5"></p>
+                <p id="booking-user-display-phone" class="text-sm text-studio-muted"></p>
+              </div>
+              <button
+                type="button"
+                onclick="openUserProfileModal()"
+                class="self-start sm:self-auto text-xs font-semibold text-studio-garnet hover:underline"
+              >
+                Ver mi perfil
+              </button>
+            </div>
+
+            <!-- Vista cuando NO está logueado aún (Permite completar inline o abrir modal) -->
+            <div id="booking-guest-inputs" class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-studio-muted">
+                <span>Completá tu nombre y teléfono para registrar tu sesión y confirmar el turno:</span>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="openLoginModal()"
+                    class="font-semibold text-studio-charcoal hover:text-studio-garnet underline"
+                  >
+                    Ya me registré (Iniciar sesión)
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openRegisterModal()"
+                    class="font-semibold text-studio-garnet hover:underline"
+                  >
+                    Registro rápido
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inline-name" class="block text-xs font-semibold text-studio-charcoal mb-1.5">
+                    Nombre
+                  </label>
+                  <input
+                    id="inline-name"
+                    type="text"
+                    minlength="2"
+                    maxlength="50"
+                    placeholder="Ej. Sofía Martínez"
+                    class="w-full rounded-xl border border-studio-line bg-white px-4 py-3 text-sm text-studio-charcoal placeholder:text-zinc-400 focus:outline-none focus:border-studio-charcoal"
+                  />
+                  <p id="inline-name-error" class="hidden text-xs text-studio-garnet mt-1"></p>
+                </div>
+
+                <div>
+                  <label for="inline-phone" class="block text-xs font-semibold text-studio-charcoal mb-1.5">
+                    Teléfono (Argentina)
+                  </label>
+                  <input
+                    id="inline-phone"
+                    type="tel"
+                    inputmode="tel"
+                    placeholder="Ej. 223-5123456"
+                    oninput="sanitizePhoneInput(this)"
+                    class="w-full rounded-xl border border-studio-line bg-white px-4 py-3 text-sm text-studio-charcoal placeholder:text-zinc-400 focus:outline-none focus:border-studio-charcoal"
+                  />
+                  <p id="inline-phone-error" class="hidden text-xs text-studio-garnet mt-1"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mensaje de confirmación tras reservar -->
+            <div id="booking-success-banner" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50/90 px-5 py-4 text-sm text-emerald-950 flex items-start gap-3">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <div>
+                <p class="font-semibold">Turno registrado correctamente.</p>
+                <p id="booking-success-detail" class="text-xs text-emerald-800 mt-0.5"></p>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full sm:w-auto rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white font-semibold text-sm sm:text-base px-9 py-4 transition-all duration-200 active:scale-[0.99] shadow-sm"
+            >
+              Confirmar turno
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER MINIMALISTA (#141417)
+       ===================================================================== -->
+  <footer class="bg-studio-charcoal text-zinc-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-zinc-800">
+        
+        <div class="md:col-span-5 space-y-3">
+          <span class="font-brand-logo text-2xl sm:text-3xl font-bold text-white block">
+            V &amp; S Nail Studio
+          </span>
+          <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Manicuría profesional, cuidado de uña natural y técnicas avanzadas de estructura en Mar del Plata.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <p class="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold">Ubicación y Horarios</p>
+          <p class="text-white font-medium pt-1">Córdoba 2349, Mar del Plata, Argentina</p>
+          <p class="text-zinc-400">Martes a Sábado · 09:30 a 20:00 hs</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-sm">
+          <p class="text-xs uppercase tracking-[0.2em] text-zinc-400 font-semibold">Contacto y Redes</p>
+          <ul class="space-y-1.5 pt-1">
+            <li><a href="#" class="text-zinc-300 hover:text-white transition-colors">Instagram Valyria</a></li>
+            <li><a href="#" class="text-zinc-300 hover:text-white transition-colors">Instagram Sugar</a></li>
+            <li><a href="#" class="text-zinc-300 hover:text-white transition-colors">WhatsApp Studio</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500 text-center sm:text-left">
+        <p>&copy; 2026 V &amp; S Nail Studio. Todos los derechos reservados.</p>
+        <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+          <span>Córdoba 2349 · Mar del Plata</span>
+          <span class="hidden sm:inline text-zinc-700">&bull;</span>
+          <p>
+            Desarrollado por
+            <a
+              href="https://stroitel-digital.datatech-contacto.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-zinc-300 hover:text-white font-medium underline underline-offset-4 transition-colors"
+            >
+              Stroitel Digital
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. TARJETA FLOTANTE DE PRÓXIMO TURNO (Sigue el scroll cuando hay sesión + turno)
+       ===================================================================== -->
+  <aside
+    id="floating-booking-card"
+    aria-label="Resumen de tu próximo turno"
+    class="hidden fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-80 z-30 rounded-2xl bg-studio-charcoal/95 backdrop-blur-md text-white border border-zinc-700/80 shadow-2xl p-4 transition-all duration-300"
+  >
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
+            Próximo turno
+          </span>
+        </div>
+        <p id="float-service-name" class="font-section-title text-sm sm:text-base font-semibold text-white truncate mt-1">
+          Esmaltado Semipermanente
+        </p>
+        <p id="float-meta" class="text-xs text-zinc-300 mt-0.5">
+          Valyria · Jue 03 Dic · 09:30 hs
+        </p>
+      </div>
+
+      <a
+        href="#turnos"
+        class="shrink-0 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold px-3 py-1.5 transition-colors"
+      >
+        Modificar
+      </a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       9. MODAL DE REGISTRO (Nombre 2-50 chars + Teléfono AR dígitos/guiones)
+       ===================================================================== -->
+  <div
+    id="register-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="register-modal-title"
+  >
+    <!-- Backdrop -->
+    <div
+      onclick="closeRegisterModal()"
+      class="fixed inset-0 bg-studio-charcoal/60 backdrop-blur-xs transition-opacity"
+    ></div>
+
+    <!-- Contenedor Modal -->
+    <div class="relative w-full max-w-md rounded-2xl bg-studio-bg border border-studio-line shadow-2xl p-6 sm:p-8 z-10">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-studio-line">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-studio-garnet">
+            Acceso rápido
+          </p>
+          <h3 id="register-modal-title" class="font-section-title text-2xl font-semibold text-studio-charcoal mt-1">
+            Registrarme
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeRegisterModal()"
+          aria-label="Cerrar ventana de registro"
+          class="w-9 h-9 rounded-full border border-studio-line bg-white hover:border-studio-charcoal flex items-center justify-center text-studio-charcoal transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="register-modal-form" onsubmit="handleRegisterModalSubmit(event)" novalidate class="pt-5 space-y-4">
+        <p class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+          Ingresá tu nombre y número de teléfono para habilitar tu sesión y agendar turnos en el estudio.
+        </p>
+
+        <!-- Campo 1: Nombre -->
+        <div>
+          <label for="modal-reg-name" class="block text-xs font-semibold text-studio-charcoal mb-1.5">
+            Nombre
+          </label>
+          <input
+            id="modal-reg-name"
+            type="text"
+            required
+            minlength="2"
+            maxlength="50"
+            placeholder="Ej. Denise Fernández"
+            class="w-full rounded-xl border border-studio-line bg-white px-4 py-3 text-sm text-studio-charcoal placeholder:text-zinc-400 focus:outline-none focus:border-studio-charcoal"
+          />
+          <p id="modal-name-error" class="hidden text-xs text-studio-garnet mt-1.5"></p>
+        </div>
+
+        <!-- Campo 2: Teléfono (Solo números y guiones, mínimo 8 dígitos) -->
+        <div>
+          <label for="modal-reg-phone" class="block text-xs font-semibold text-studio-charcoal mb-1.5">
+            Teléfono
+          </label>
+          <input
+            id="modal-reg-phone"
+            type="tel"
+            inputmode="tel"
+            required
+            placeholder="Ej. 223-5123456"
+            oninput="sanitizePhoneInput(this)"
+            class="w-full rounded-xl border border-studio-line bg-white px-4 py-3 text-sm text-studio-charcoal placeholder:text-zinc-400 focus:outline-none focus:border-studio-charcoal"
+          />
+          <p class="text-[11px] text-studio-muted mt-1">
+            Solo números y guiones (mínimo 8 dígitos).
+          </p>
+          <p id="modal-phone-error" class="hidden text-xs text-studio-garnet mt-1"></p>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button
+            type="submit"
+            class="w-full rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white font-semibold text-sm py-3.5 transition-colors active:scale-[0.99]"
+          >
+            Guardar e iniciar sesión
+          </button>
+          <button
+            type="button"
+            onclick="switchRegisterToLogin()"
+            class="w-full text-center text-xs font-medium text-studio-muted hover:text-studio-charcoal py-1 transition-colors"
+          >
+            ¿Ya te registraste antes? <span class="font-semibold text-studio-garnet underline">Iniciá sesión acá</span>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- 3. BOTÓN FLOTANTE DE WHATSAPP (SOLO VISIBLE EN LANDINGS INDIVIDUALES) -->
-  <!-- ===================================================================== -->
-  <a
-    id="floating-wpp"
-    href="#"
-    aria-label="Reservar turno por WhatsApp"
-    class="wpp-float-btn hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 pl-4 pr-3.5 py-3 rounded-full shadow-2xl transition-all duration-300"
+  <!-- =====================================================================
+       9B. MODAL DE INICIAR SESIÓN (Recupera usuario registrado en sessionStorage)
+       ===================================================================== -->
+  <div
+    id="login-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="login-modal-title"
   >
-    <span id="floating-wpp-label" class="text-xs sm:text-sm font-bold tracking-tight"></span>
-    <span class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm shrink-0">
-      <!-- Ícono oficial WhatsApp SVG -->
-      <svg class="w-5 h-5" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
-        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.582-1.726A12.74 12.74 0 0016.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.434c-1.914 0-3.79-.514-5.43-1.486l-.39-.23-3.906 1.024 1.042-3.808-.254-.404a10.575 10.575 0 01-1.628-5.63c0-5.864 4.772-10.634 10.636-10.634 2.84 0 5.51 1.106 7.518 3.114a10.566 10.566 0 013.116 7.52c0 5.864-4.772 10.634-10.634 10.634zm5.834-7.966c-.32-.16-1.892-.934-2.186-1.04-.294-.106-.508-.16-.72.16-.214.32-.826 1.04-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.896-1.778-2.216-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.146 3.094 1.306 3.308c.16.214 2.256 3.444 5.466 4.83.764.33 1.36.526 1.824.674.766.244 1.464.21 2.016.128.614-.092 1.892-.774 2.16-1.52.266-.748.266-1.388.186-1.52-.08-.134-.294-.214-.614-.374z"/>
-      </svg>
-    </span>
-  </a>
+    <!-- Backdrop -->
+    <div
+      onclick="closeLoginModal()"
+      class="fixed inset-0 bg-studio-charcoal/60 backdrop-blur-xs transition-opacity"
+    ></div>
 
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT DE GESTIÓN DE MARCAS, CARRUSEL Y COMPONENTES DINÁMICOS     -->
-  <!-- ===================================================================== -->
-  <script>
-    // Datos completos y personalizados para cada marca
-    const BRANDS = {
-      sugar: {
-        id: 'sugar',
-        name: 'Sugar Nails',
-        otherName: 'Valyria Nails',
-        wppLink: '#',
-        wppLabel: 'Turnos Sugar',
-        titleFontClass: 'font-sugar font-bold',
-        theme: {
-          pageBg: 'bg-white text-[#1F1F24]',
-          headerBg: 'bg-white/90 border-rose-200 text-[#1F1F24]',
-          logoBox: 'bg-[#FFF5F7] border border-rose-200 text-[#D90429]',
-          brandTitle: 'text-[#D90429]',
-          switchBtn: 'bg-[#FFF5F7] hover:bg-rose-100 text-[#D90429] border-rose-200',
-          backBtn: 'bg-white hover:bg-rose-50 text-neutral-600 border-rose-200',
-          mobileMenu: 'bg-white border-rose-100 text-[#1F1F24]',
-          eyebrow: 'text-[#D90429]',
-          mutedText: 'text-neutral-600',
-          cardBg: 'bg-white border border-rose-200/90 shadow-sm hover:-translate-y-1.5 hover:border-rose-300 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 ease-out',
-          cardBadge: 'bg-[#FFF5F7] text-[#D90429]',
-          priceText: 'text-[#D90429]',
-          cardBtn: 'bg-[#FFF5F7] hover:bg-[#D90429] text-[#D90429] hover:text-white border-rose-200',
-          noteBox: 'bg-[#FFF5F7]/80 border-rose-200 text-neutral-700',
-          noteCta: 'bg-[#D90429] hover:bg-[#9B001C] text-white',
-          galleryCard: 'border-rose-200 bg-rose-50 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-rose-500/10 transition-all duration-300 ease-out',
-          infoCard: 'bg-[#FFF5F7]/60 border-rose-200 text-[#1F1F24] transition-all duration-300',
-          iconBox: 'bg-white border border-rose-200 text-[#D90429]',
-          footer: 'bg-white border-rose-100 text-neutral-600',
-          wppFloat: 'bg-white text-[#1F1F24] border border-rose-200 hover:border-[#D90429]'
-        },
-        slides: [
-          {
-            tag: 'Colección & Brillo',
-            title: 'Uñas impecables con brillo espejo y terminación cuidada',
-            subtitle: 'Semipermanente, capping y diseños personalizados pensados para resaltar tus manos todos los días.',
-            cta: 'Reservar en Sugar Nails',
-            image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #D90429 0%, #FF4D6D 55%, #FFB3C1 100%)',
-            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
-          },
-          {
-            tag: 'Capping & Esculpidas',
-            title: 'Largo natural, liviano y resistente por semanas',
-            subtitle: 'Estructuras ultrafinas y nivelación protectora en tonos clásicos, pastel o vibrantes.',
-            cta: 'Consultar turnos disponibles',
-            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #9B001C 0%, #D90429 60%, #FF758F 100%)',
-            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
-          },
-          {
-            tag: 'Nail Art a Medida',
-            title: 'Detalles minimalistas, francesitas y trazos a mano alzada',
-            subtitle: 'Traé tu idea o elegí entre nuestros diseños de temporada con productos de primera línea.',
-            cta: 'Enviar mi diseño por WhatsApp',
-            image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #C9184A 0%, #FF4D6D 50%, #FFF0F3 100%)',
-            overlayClass: 'bg-gradient-to-t from-rose-950/75 via-rose-900/25 to-transparent'
-          }
-        ],
-        servicesEyebrow: 'Carta de Servicios • Sugar Nails',
-        servicesTitle: 'Servicios & Precios',
-        servicesDesc: 'Valores expresados en pesos. Todos los servicios incluyen preparación completa de cutículas e hidratación final.',
-        services: [
-          {
-            name: 'Semi',
-            price: '$14.000',
-            duration: '60 min',
-            desc: 'Limado, manicura combinada y esmaltado semipermanente de larga duración con brillo extremo.'
-          },
-          {
-            name: 'Capping',
-            price: '$18.500',
-            duration: '75 min',
-            desc: 'Baño de gel protector y nivelación sobre el largo de tu uña natural para evitar quiebres y aportar estructura.'
-          },
-          {
-            name: 'Esculpidas',
-            price: '$24.000',
-            duration: '90 min',
-            desc: 'Extensión y construcción de largo a medida con terminación liviana, resistente y súper natural.'
-          }
-        ],
-        noteText: '¿Querés sumar nail art o diseños a mano alzada a tu turno? Mandanos foto de referencia antes de asistir.',
-        gallery: [
-          {
-            title: 'French & Gloss',
-            tag: 'Semi',
-            image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Milky Pink Nivelación',
-            tag: 'Capping',
-            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Almendradas Soft Nude',
-            tag: 'Esculpidas',
-            image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Micro Detalles & Glaze',
-            tag: 'Nail Art',
-            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
-          }
-        ],
-        hours: [
-          'Martes a Viernes: 09:30 a 19:30 hs',
-          'Sábados: 10:00 a 18:00 hs',
-          'Domingos y Lunes: Cerrado'
-        ],
-        address: 'Córdoba 2349, Mar del Plata, Argentina. Atención con reserva previa.',
-        socialCopy: 'Seguí las novedades, disponibilidad de última hora y trabajos diarios de Sugar Nails.',
-        socials: [
-          { label: 'Instagram @sugarnails', url: '#' }
-        ]
-      },
-
-      valyria: {
-        id: 'valyria',
-        name: 'Valyria Nails',
-        otherName: 'Sugar Nails',
-        wppLink: '#',
-        wppLabel: 'Turnos Valyria',
-        titleFontClass: 'font-valyria font-bold tracking-wider',
-        theme: {
-          pageBg: 'bg-[#141417] text-[#F4F4F5]',
-          headerBg: 'bg-[#141417]/90 border-[#525263]/60 text-[#F4F4F5]',
-          logoBox: 'bg-[#1C1C21] border border-[#525263] text-[#F4F4F5]',
-          brandTitle: 'text-[#F4F4F5]',
-          switchBtn: 'bg-[#1C1C21] hover:bg-[#25252D] text-[#F4F4F5] border-[#525263] hover:border-[#E4E4E7]',
-          backBtn: 'bg-[#1C1C21] hover:bg-[#25252D] text-[#D4D4DC] border-[#525263] hover:border-[#E4E4E7]',
-          mobileMenu: 'bg-[#141417] border-[#525263]/60 text-[#F4F4F5]',
-          eyebrow: 'text-[#B4B4BE]',
-          mutedText: 'text-[#B4B4BE]',
-          cardBg: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-2 shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
-          cardBadge: 'bg-[#25252D] text-[#F4F4F5] border border-[#525263]',
-          priceText: 'text-white',
-          cardBtn: 'bg-[#25252D] hover:bg-[#F4F4F5] text-[#F4F4F5] hover:text-[#141417] border-[#525263] hover:border-[#E4E4E7]',
-          noteBox: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-1 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] text-[#D4D4DC] transition-all duration-300 ease-out',
-          noteCta: 'bg-[#F4F4F5] hover:bg-white text-[#141417]',
-          galleryCard: 'bg-[#1C1C21] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-2 shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
-          infoCard: 'bg-[#1C1C21] hover:bg-[#25252D] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:-translate-y-1.5 text-[#F4F4F5] shadow-lg shadow-black/30 hover:shadow-[0_14px_35px_-5px_rgba(228,228,231,0.22)] transition-all duration-300 ease-out',
-          iconBox: 'bg-[#25252D] border border-[#525263] text-[#F4F4F5]',
-          footer: 'bg-[#141417] border-[#525263]/50 text-[#B4B4BE]',
-          wppFloat: 'bg-[#1C1C21] text-[#F4F4F5] border-[1.5px] border-[#525263] hover:border-[#E4E4E7] hover:shadow-[0_10px_25px_-5px_rgba(228,228,231,0.25)]'
-        },
-        slides: [
-          {
-            tag: 'Diseños de Autor & Chrome',
-            title: 'Estructuras definidas, reflejos metálicos y precisión absoluta',
-            subtitle: 'Especialistas en nail art personalizado, efectos espejo, relieves 3D y acabados únicos.',
-            cta: 'Reservar en Valyria Nails',
-            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #141417 0%, #24242A 55%, #3F3F48 100%)',
-            overlayClass: 'bg-gradient-to-t from-black/90 via-black/50 to-black/25'
-          },
-          {
-            tag: 'Esculpidas & Capping',
-            title: 'Arquitectura stiletto, coffin y almendra de alto impacto',
-            subtitle: 'Construcción resistente y estilizada adaptada a tu estilo personal con máxima durabilidad.',
-            cta: 'Consultar turnos disponibles',
-            image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #09090B 0%, #18181B 60%, #27272A 100%)',
-            overlayClass: 'bg-gradient-to-t from-black/95 via-black/60 to-black/35'
-          },
-          {
-            tag: 'Arte 3D & Texturas',
-            title: 'Detalles exclusivos con relieves, apliques y trazos finos',
-            subtitle: 'Cada set se trabaja de forma personalizada cuidando cada línea y simetría.',
-            cta: 'Cotizar diseño por WhatsApp',
-            image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1400&q=80',
-            fallbackGradient: 'linear-gradient(135deg, #141417 0%, #2B2B33 65%, #5C5C68 100%)',
-            overlayClass: 'bg-gradient-to-t from-black/90 via-black/50 to-black/25'
-          }
-        ],
-        servicesEyebrow: 'Carta de Servicios • Valyria Nails',
-        servicesTitle: 'Servicios & Tarifas',
-        servicesDesc: 'Precios en pesos. Incluye preparación profunda de cutículas y sellado de alta resistencia.',
-        services: [
-          {
-            name: 'Semi',
-            price: '$14.000',
-            duration: '60 min',
-            desc: 'Preparación detallada y esmaltado semipermanente en tonos plenos, efectos o acabados mate/gloss.'
-          },
-          {
-            name: 'Capping',
-            price: '$18.500',
-            duration: '75 min',
-            desc: 'Refuerzo estructural sobre uña natural para máxima firmeza y crecimiento sin fisuras.'
-          },
-          {
-            name: 'Esculpidas',
-            price: '$24.000',
-            duration: '100 min',
-            desc: 'Alargamiento con estructura definida (almendra, coffin o stiletto) y terminación profesional.'
-          }
-        ],
-        noteText: 'Para sets con relieves 3D complejos o diseños personalizados, envianos tu idea por WhatsApp al reservar.',
-        gallery: [
-          {
-            title: 'Chrome Mirror & 3D',
-            tag: 'Esculpidas',
-            image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Stiletto Set de Autor',
-            tag: 'Esculpidas',
-            image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Silver Relieve & Detalles',
-            tag: 'Nail Art',
-            image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80'
-          },
-          {
-            title: 'Matte Minimal Set',
-            tag: 'Capping',
-            image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
-          }
-        ],
-        hours: [
-          'Martes a Viernes: 10:00 a 20:00 hs',
-          'Sábados: 10:00 a 18:30 hs',
-          'Domingos y Lunes: Cerrado'
-        ],
-        address: 'Córdoba 2349, Mar del Plata, Argentina. Atención exclusivamente con turno.',
-        socialCopy: 'Explorá tableros de inspiración en Pinterest y los últimos sets publicados en Instagram.',
-        socials: [
-          { label: 'Instagram @valyrianails', url: '#' },
-          { label: 'Pinterest Valyria Nails', url: '#' }
-        ]
-      }
-    };
-
-    // Estado de la aplicación
-    let currentBrandKey = null;
-    let currentSlideIndex = 0;
-    let carouselInterval = null;
-
-    // Íconos SVG de marca para el Header
-    function getBrandSvg(brandKey) {
-      if (brandKey === 'sugar') {
-        return `
-          <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
-            <path d="M16 28C17 19 22 12 31 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M32 31C31 21 30 14 31 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-            <circle cx="15" cy="33" r="7" fill="currentColor"/>
-            <circle cx="32" cy="35" r="7" fill="currentColor"/>
+    <!-- Contenedor Modal -->
+    <div class="relative w-full max-w-md rounded-2xl bg-studio-bg border border-studio-line shadow-2xl p-6 sm:p-8 z-10">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-studio-line">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-studio-garnet">
+            Clientas registradas
+          </p>
+          <h3 id="login-modal-title" class="font-section-title text-2xl font-semibold text-studio-charcoal mt-1">
+            Iniciar sesión
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeLoginModal()"
+          aria-label="Cerrar ventana de inicio de sesión"
+          class="w-9 h-9 rounded-full border border-studio-line bg-white hover:border-studio-charcoal flex items-center justify-center text-studio-charcoal transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
-        `;
+        </button>
+      </div>
+
+      <form id="login-modal-form" onsubmit="handleLoginModalSubmit(event)" novalidate class="pt-5 space-y-4">
+        <p class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+          Ingresá el número de teléfono con el que te registraste previamente para recuperar tus datos y tu turno.
+        </p>
+
+        <div>
+          <label for="modal-login-phone" class="block text-xs font-semibold text-studio-charcoal mb-1.5">
+            Teléfono registrado
+          </label>
+          <input
+            id="modal-login-phone"
+            type="tel"
+            inputmode="tel"
+            required
+            placeholder="Ej. 223-5123456"
+            oninput="sanitizePhoneInput(this)"
+            class="w-full rounded-xl border border-studio-line bg-white px-4 py-3 text-sm text-studio-charcoal placeholder:text-zinc-400 focus:outline-none focus:border-studio-charcoal"
+          />
+          <p id="modal-login-error" class="hidden text-xs text-studio-garnet mt-2 leading-relaxed"></p>
+        </div>
+
+        <!-- Enlace directo a registro si el número no figura en sessionStorage -->
+        <div id="login-not-found-box" class="hidden rounded-xl border border-studio-garnetBorder bg-studio-garnetSoft p-3.5 text-xs text-studio-charcoal space-y-2">
+          <p class="font-medium">No encontramos ningún registro con ese número en esta sesión.</p>
+          <button
+            type="button"
+            onclick="switchLoginToRegister()"
+            class="inline-flex items-center gap-1.5 font-semibold text-studio-garnet hover:text-studio-garnetHover underline underline-offset-2"
+          >
+            Ir a Registrarme con este número &rarr;
+          </button>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button
+            type="submit"
+            class="w-full rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white font-semibold text-sm py-3.5 transition-colors active:scale-[0.99]"
+          >
+            Ingresar
+          </button>
+          <button
+            type="button"
+            onclick="switchLoginToRegister()"
+            class="w-full text-center text-xs font-medium text-studio-muted hover:text-studio-charcoal py-1 transition-colors"
+          >
+            ¿Primera vez en el estudio? <span class="font-semibold text-studio-garnet underline">Registrate ahora</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. MODAL DE PERFIL DE USUARIO (Estilo Glassmorphism centrado)
+       ===================================================================== -->
+  <div
+    id="user-profile-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profile-modal-title"
+  >
+    <!-- Backdrop -->
+    <div
+      onclick="closeUserProfileModal()"
+      class="fixed inset-0 bg-studio-charcoal/45 backdrop-blur-xs transition-opacity"
+    ></div>
+
+    <!-- Tarjeta Glass Centrada -->
+    <div class="glass-card relative w-full max-w-sm sm:max-w-md rounded-3xl p-6 sm:p-8 z-10 text-studio-charcoal">
+      
+      <!-- Header del Modal Glass -->
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-studio-charcoal/10">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full bg-studio-charcoal text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="profile-modal-title" class="font-section-title text-lg sm:text-xl font-semibold text-studio-charcoal leading-tight">
+              Nombre de usuario
+            </h3>
+            <p id="profile-modal-phone" class="text-xs sm:text-sm text-studio-muted mt-0.5">
+              223-0000000
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeUserProfileModal()"
+          aria-label="Cerrar tarjeta de usuario"
+          class="w-9 h-9 rounded-full bg-white/70 hover:bg-white border border-studio-charcoal/10 flex items-center justify-center text-studio-charcoal transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sección "Info" -->
+      <div class="py-5 space-y-3 border-b border-studio-charcoal/10">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-studio-muted">
+          Info
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Botón 1: Mis turnos (No hace nada aún por especificación) -->
+          <button
+            type="button"
+            id="btn-mis-turnos"
+            class="w-full rounded-xl bg-white/75 hover:bg-white border border-studio-charcoal/15 px-4 py-3 text-sm font-semibold text-studio-charcoal transition-all active:scale-[0.98]"
+          >
+            Mis turnos
+          </button>
+
+          <!-- Botón 2: Mi próximo turno (Despliega el resumen del turno actual) -->
+          <button
+            type="button"
+            onclick="toggleNextAppointmentDetail()"
+            class="w-full rounded-xl bg-white/75 hover:bg-white border border-studio-charcoal/15 px-4 py-3 text-sm font-semibold text-studio-charcoal transition-all active:scale-[0.98]"
+          >
+            Mi próximo turno
+          </button>
+        </div>
+
+        <!-- Caja desplegable con el detalle de "Mi próximo turno" -->
+        <div id="profile-next-appointment-box" class="hidden rounded-2xl bg-white/85 border border-studio-charcoal/10 p-4 text-xs sm:text-sm space-y-1.5 mt-2">
+          <!-- Contenido poblado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Botón Cerrar Sesión -->
+      <div class="pt-5">
+        <button
+          type="button"
+          onclick="logoutUser()"
+          class="w-full rounded-full bg-studio-charcoal hover:bg-studio-garnet text-white font-semibold text-sm py-3.5 transition-colors active:scale-[0.99]"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       11. JAVASCRIPT: LÓGICA DE SESIÓN, VALIDACIÓN, SERVICIOS Y TURNOS
+       ===================================================================== -->
+  <script>
+    // Claves de sessionStorage:
+    // - vs_registered_users: almacena los usuarios registrados (persiste al cerrar sesión)
+    // - vs_active_session: almacena únicamente la sesión activa actual
+    const REGISTERED_USERS_KEY = 'vs_registered_users';
+    const ACTIVE_SESSION_KEY = 'vs_active_session';
+
+    // Catálogo de Servicios (4 compartidos + 2 exclusivos de Valyria)
+    const SERVICES = [
+      {
+        id: 'semipermanente',
+        name: 'Esmaltado Semipermanente',
+        description: 'Limado, preparación de cutículas y color uniforme de larga duración.',
+        price: '$15.000',
+        specialists: ['Valyria', 'Sugar'],
+        exclusive: false
+      },
+      {
+        id: 'capping',
+        name: 'Capping en Gel',
+        description: 'Baño de gel nivelador para reforzar y proteger el largo de la uña natural.',
+        price: '$19.500',
+        specialists: ['Valyria', 'Sugar'],
+        exclusive: false
+      },
+      {
+        id: 'softgel',
+        name: 'Soft Gel',
+        description: 'Extensiones ligeras de cobertura completa con acabado natural y resistente.',
+        price: '$23.000',
+        specialists: ['Valyria', 'Sugar'],
+        exclusive: false
+      },
+      {
+        id: 'retiro-spa',
+        name: 'Retiro + Manicura Spa',
+        description: 'Remoción cuidadosa del material anterior, hidratación y nutrición profunda.',
+        price: '$10.500',
+        specialists: ['Valyria', 'Sugar'],
+        exclusive: false
+      },
+      {
+        id: 'esculpidas-acrilico',
+        name: 'Esculpidas en Acrílico & Estructura',
+        description: 'Construcción desde cero con molde para lograr largo y curvatura personalizada.',
+        price: '$26.500',
+        specialists: ['Valyria'],
+        exclusive: true
+      },
+      {
+        id: 'nail-art-3d',
+        name: 'Nail Art 3D & Relieve Escultórico',
+        description: 'Diseños artesanales con volumen, texturas y apliques de precisión.',
+        price: '$28.000',
+        specialists: ['Valyria'],
+        exclusive: true
       }
-      return `
-        <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none">
-          <path d="M24 4L27.2 20.8L44 24L27.2 27.2L24 44L20.8 27.2L4 24L20.8 20.8L24 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="2.5" fill="currentColor"/>
-        </svg>
-      `;
+    ];
+
+    // Horarios disponibles por jornada
+    const TIME_SLOTS = ['09:30', '11:00', '13:00', '14:30', '16:00', '17:30', '19:00'];
+
+    // Generar 16 fechas hábiles (Martes a Sábado) abarcando más de 2 semanas desde el 3 de diciembre de 2026
+    function generateUpcomingDates() {
+      const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+      const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      const results = [];
+      const cursor = new Date(2026, 11, 3); // Jueves 3 de Diciembre 2026
+
+      while (results.length < 16) {
+        const dow = cursor.getDay();
+        // Salón atiende Martes (2) a Sábado (6)
+        if (dow >= 2 && dow <= 6) {
+          const dayNum = String(cursor.getDate()).padStart(2, '0');
+          const monthLabel = monthNames[cursor.getMonth()];
+          const dayLabel = dayNames[dow];
+          results.push({
+            id: `2026-${cursor.getMonth() + 1}-${dayNum}`,
+            dayName: dayLabel,
+            dayNumber: dayNum,
+            month: monthLabel,
+            fullLabel: `${dayLabel} ${dayNum} ${monthLabel}`
+          });
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return results;
     }
 
-    // Abrir la landing de una marca específica
-    function openBrand(brandKey) {
-      currentBrandKey = brandKey;
-      currentSlideIndex = 0;
-      const brand = BRANDS[brandKey];
-      const t = brand.theme;
+    const UPCOMING_DATES = generateUpcomingDates();
 
-      // Ocultar selector inicial y mostrar landing + botón flotante
-      document.getElementById('dual-selector').classList.add('hidden');
-      const landing = document.getElementById('brand-landing');
-      landing.className = `min-h-screen flex flex-col animate-landing ${t.pageBg}`;
-      landing.classList.remove('hidden');
+    // Estado activo del selector de turnos
+    let bookingState = {
+      serviceId: SERVICES[0].id,
+      specialist: 'Valyria',
+      dateId: UPCOMING_DATES[0].id,
+      time: TIME_SLOTS[0]
+    };
 
-      const wppBtn = document.getElementById('floating-wpp');
-      wppBtn.classList.remove('hidden');
-      wppBtn.className = `wpp-float-btn fixed bottom-5 right-5 z-50 flex items-center gap-2.5 pl-4 pr-3.5 py-2.5 sm:py-3 rounded-full shadow-2xl transition-all duration-300 ${t.wppFloat}`;
-      wppBtn.href = brand.wppLink;
-      document.getElementById('floating-wpp-label').textContent = brand.wppLabel;
+    // -----------------------------------------------------------------------
+    // UTILIDADES DE VALIDACIÓN Y SANITIZACIÓN
+    // -----------------------------------------------------------------------
+    function sanitizePhoneInput(inputEl) {
+      inputEl.value = inputEl.value.replace(/[^0-9-]/g, '');
+    }
 
-      // Configurar Header
-      const header = document.getElementById('landing-header');
-      header.className = `sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-300 ${t.headerBg}`;
+    function normalizePhoneDigits(phone) {
+      return String(phone || '').replace(/[^0-9]/g, '');
+    }
 
-      const logoIcon = document.getElementById('header-logo-icon');
-      logoIcon.className = `w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${t.logoBox}`;
-      logoIcon.innerHTML = getBrandSvg(brandKey);
+    function validateRegistrationFields(rawName, rawPhone) {
+      const name = rawName.trim();
+      const phone = rawPhone.trim();
+      let nameError = '';
+      let phoneError = '';
 
-      const titleEl = document.getElementById('header-brand-title');
-      titleEl.className = `text-lg sm:text-2xl leading-none truncate ${brand.titleFontClass} ${t.brandTitle}`;
-      titleEl.textContent = brand.name;
+      if (name.length < 2 || name.length > 50) {
+        nameError = 'El nombre debe tener entre 2 y 50 caracteres.';
+      }
 
-      const switchBtn = document.getElementById('switch-brand-btn');
-      switchBtn.className = `px-3.5 py-2 sm:px-4 sm:py-2 rounded-full text-xs font-semibold border shadow-sm active:scale-95 transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${t.switchBtn}`;
-      document.getElementById('switch-brand-label').innerHTML = `<span class="sm:hidden">${brand.otherName.split(' ')[0]}</span><span class="hidden sm:inline">Ir a ${brand.otherName}</span>`;
+      const digitsOnly = phone.replace(/-/g, '');
+      if (!/^[0-9-]+$/.test(phone) || phone.length < 8 || digitsOnly.length < 8) {
+        phoneError = 'Ingresá un teléfono válido de Argentina (solo números y guiones, mínimo 8 dígitos).';
+      }
 
-      const backBtn = document.getElementById('back-index-btn');
-      backBtn.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-full border shadow-sm active:scale-95 inline-flex items-center justify-center transition-all duration-200 cursor-pointer ${t.backBtn}`;
+      return {
+        isValid: !nameError && !phoneError,
+        name,
+        phone,
+        nameError,
+        phoneError
+      };
+    }
 
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      mobileMenuBtn.className = `md:hidden w-9 h-9 rounded-full border shadow-sm flex flex-col items-center justify-center gap-[3.5px] transition-all duration-300 active:scale-90 cursor-pointer ${t.backBtn}`;
+    // -----------------------------------------------------------------------
+    // GESTIÓN DE USUARIOS REGISTRADOS Y SESIÓN ACTIVA EN sessionStorage
+    // -----------------------------------------------------------------------
+    function getRegisteredUsers() {
+      try {
+        const raw = sessionStorage.getItem(REGISTERED_USERS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
-      const mobileMenu = document.getElementById('mobile-menu');
-      mobileMenu.className = `hidden md:hidden border-t px-4 pt-3 pb-5 space-y-2 ${t.mobileMenu}`;
+    function saveRegisteredUser(userObj) {
+      const users = getRegisteredUsers();
+      const normalized = normalizePhoneDigits(userObj.phone);
+      const existingIndex = users.findIndex(u => normalizePhoneDigits(u.phone) === normalized);
 
-      // Renderizar Carrusel
-      renderCarousel(brand);
+      if (existingIndex >= 0) {
+        users[existingIndex] = {
+          ...users[existingIndex],
+          ...userObj
+        };
+      } else {
+        users.push(userObj);
+      }
 
-      // Renderizar Servicios y Precios
-      document.getElementById('services-eyebrow').className = `text-xs font-bold uppercase tracking-[0.22em] block mb-2 ${t.eyebrow}`;
-      document.getElementById('services-eyebrow').textContent = brand.servicesEyebrow;
+      sessionStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(users));
+    }
 
-      const sTitle = document.getElementById('services-title');
-      sTitle.className = `text-3xl sm:text-4xl tracking-tight ${brand.titleFontClass}`;
-      sTitle.textContent = brand.servicesTitle;
+    function findRegisteredUserByPhone(phone) {
+      const normalized = normalizePhoneDigits(phone);
+      if (!normalized) return null;
+      const users = getRegisteredUsers();
+      return users.find(u => normalizePhoneDigits(u.phone) === normalized) || null;
+    }
 
-      const sDesc = document.getElementById('services-desc');
-      sDesc.className = `mt-2.5 text-sm sm:text-base leading-relaxed ${t.mutedText}`;
-      sDesc.textContent = brand.servicesDesc;
+    function getStoredSession() {
+      try {
+        const raw = sessionStorage.getItem(ACTIVE_SESSION_KEY);
+        if (!raw) return null;
+        const active = JSON.parse(raw);
+        // Sincronizar con el registro persistente para recuperar su turno guardado
+        const registered = findRegisteredUserByPhone(active.phone);
+        return registered || active;
+      } catch (e) {
+        return null;
+      }
+    }
 
-      const servicesGrid = document.getElementById('services-grid');
-      servicesGrid.innerHTML = brand.services.map(service => {
+    function getStoredBooking() {
+      const session = getStoredSession();
+      return session && session.booking ? session.booking : null;
+    }
+
+    function syncSessionUI() {
+      const session = getStoredSession();
+      const booking = getStoredBooking();
+
+      const headerAuthButtons = document.getElementById('header-auth-buttons');
+      const headerUserBtn = document.getElementById('header-user-btn');
+      const howToRegisterBar = document.getElementById('how-to-register-bar');
+      const bookingLoggedInBox = document.getElementById('booking-logged-in-box');
+      const bookingGuestInputs = document.getElementById('booking-guest-inputs');
+      const floatingCard = document.getElementById('floating-booking-card');
+
+      if (session) {
+        // Header: mostrar ícono de usuario y ocultar "Iniciar sesión" / "Registrarme"
+        headerAuthButtons.classList.add('hidden');
+        headerUserBtn.classList.remove('hidden');
+        headerUserBtn.classList.add('inline-flex');
+
+        // Ocultar invitación a registrarse debajo de "¿Cómo saco un turno?"
+        if (howToRegisterBar) howToRegisterBar.classList.add('hidden');
+
+        // Sección turnos: mostrar datos ya cargados
+        bookingGuestInputs.classList.add('hidden');
+        bookingLoggedInBox.classList.remove('hidden');
+        document.getElementById('booking-user-display-name').textContent = session.name;
+        document.getElementById('booking-user-display-phone').textContent = `Tel: ${session.phone}`;
+
+        // Poblar modal glass de usuario
+        document.getElementById('profile-modal-title').textContent = session.name;
+        document.getElementById('profile-modal-phone').textContent = session.phone;
+
+        // Tarjeta flotante de próximo turno
+        if (booking) {
+          document.getElementById('float-service-name').textContent = booking.serviceName;
+          document.getElementById('float-meta').textContent = `${booking.specialist} · ${booking.dateLabel} · ${booking.time} hs`;
+          floatingCard.classList.remove('hidden');
+        } else {
+          floatingCard.classList.add('hidden');
+        }
+      } else {
+        // No logueado
+        headerAuthButtons.classList.remove('hidden');
+        headerUserBtn.classList.add('hidden');
+        headerUserBtn.classList.remove('inline-flex');
+
+        if (howToRegisterBar) howToRegisterBar.classList.remove('hidden');
+
+        bookingLoggedInBox.classList.add('hidden');
+        bookingGuestInputs.classList.remove('hidden');
+        floatingCard.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL DE REGISTRO
+    // -----------------------------------------------------------------------
+    function openRegisterModal(prefillPhone = '') {
+      closeMobileMenu();
+      closeLoginModal();
+      const modal = document.getElementById('register-modal');
+      document.getElementById('modal-name-error').classList.add('hidden');
+      document.getElementById('modal-phone-error').classList.add('hidden');
+      if (prefillPhone) {
+        document.getElementById('modal-reg-phone').value = prefillPhone;
+      }
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        document.getElementById('modal-reg-name').focus();
+      }, 50);
+    }
+
+    function closeRegisterModal() {
+      document.getElementById('register-modal').classList.add('hidden');
+    }
+
+    function switchRegisterToLogin() {
+      const currentPhone = document.getElementById('modal-reg-phone').value.trim();
+      closeRegisterModal();
+      openLoginModal(currentPhone);
+    }
+
+    function handleRegisterModalSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('modal-reg-name');
+      const phoneInput = document.getElementById('modal-reg-phone');
+      const nameErrEl = document.getElementById('modal-name-error');
+      const phoneErrEl = document.getElementById('modal-phone-error');
+
+      const result = validateRegistrationFields(nameInput.value, phoneInput.value);
+
+      if (result.nameError) {
+        nameErrEl.textContent = result.nameError;
+        nameErrEl.classList.remove('hidden');
+      } else {
+        nameErrEl.classList.add('hidden');
+      }
+
+      if (result.phoneError) {
+        phoneErrEl.textContent = result.phoneError;
+        phoneErrEl.classList.remove('hidden');
+      } else {
+        phoneErrEl.classList.add('hidden');
+      }
+
+      if (!result.isValid) return;
+
+      // Conservar turno previo si ese teléfono ya existía en el registro
+      const existingUser = findRegisteredUserByPhone(result.phone);
+      const userRecord = {
+        name: result.name,
+        phone: result.phone,
+        booking: existingUser && existingUser.booking ? existingUser.booking : null
+      };
+
+      saveRegisteredUser(userRecord);
+      sessionStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+        name: userRecord.name,
+        phone: userRecord.phone
+      }));
+
+      nameInput.value = '';
+      phoneInput.value = '';
+      closeRegisterModal();
+      syncSessionUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL DE INICIAR SESIÓN
+    // -----------------------------------------------------------------------
+    function openLoginModal(prefillPhone = '') {
+      closeMobileMenu();
+      closeRegisterModal();
+      const modal = document.getElementById('login-modal');
+      const phoneInput = document.getElementById('modal-login-phone');
+      document.getElementById('modal-login-error').classList.add('hidden');
+      document.getElementById('login-not-found-box').classList.add('hidden');
+
+      if (prefillPhone) {
+        phoneInput.value = prefillPhone;
+      }
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        phoneInput.focus();
+      }, 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function switchLoginToRegister() {
+      const typedPhone = document.getElementById('modal-login-phone').value.trim();
+      closeLoginModal();
+      openRegisterModal(typedPhone);
+    }
+
+    function handleLoginModalSubmit(event) {
+      event.preventDefault();
+      const phoneInput = document.getElementById('modal-login-phone');
+      const errorEl = document.getElementById('modal-login-error');
+      const notFoundBox = document.getElementById('login-not-found-box');
+
+      const rawPhone = phoneInput.value.trim();
+      const digitsOnly = normalizePhoneDigits(rawPhone);
+
+      errorEl.classList.add('hidden');
+      notFoundBox.classList.add('hidden');
+
+      if (!/^[0-9-]+$/.test(rawPhone) || digitsOnly.length < 8) {
+        errorEl.textContent = 'Ingresá un teléfono válido (solo números y guiones, mínimo 8 dígitos).';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      const matchedUser = findRegisteredUserByPhone(rawPhone);
+
+      if (!matchedUser) {
+        notFoundBox.classList.remove('hidden');
+        return;
+      }
+
+      // Restaurar sesión activa con los datos guardados en sessionStorage
+      sessionStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+        name: matchedUser.name,
+        phone: matchedUser.phone
+      }));
+
+      phoneInput.value = '';
+      closeLoginModal();
+      syncSessionUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL DE USUARIO (GLASSMORPHISM)
+    // -----------------------------------------------------------------------
+    function openUserProfileModal() {
+      closeMobileMenu();
+      const session = getStoredSession();
+      if (!session) return;
+
+      document.getElementById('profile-modal-title').textContent = session.name;
+      document.getElementById('profile-modal-phone').textContent = session.phone;
+      document.getElementById('profile-next-appointment-box').classList.add('hidden');
+      document.getElementById('user-profile-modal').classList.remove('hidden');
+    }
+
+    function closeUserProfileModal() {
+      document.getElementById('user-profile-modal').classList.add('hidden');
+    }
+
+    function toggleNextAppointmentDetail() {
+      const box = document.getElementById('profile-next-appointment-box');
+      const booking = getStoredBooking();
+
+      if (!box.classList.contains('hidden')) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      if (booking) {
+        box.innerHTML = `
+          <p class="font-semibold text-studio-charcoal">${booking.serviceName}</p>
+          <p class="text-studio-muted">Especialista: <strong class="text-studio-charcoal">${booking.specialist}</strong></p>
+          <p class="text-studio-muted">Fecha y hora: <strong class="text-studio-charcoal">${booking.dateLabel} · ${booking.time} hs</strong></p>
+          <p class="text-studio-garnet font-semibold pt-0.5">Valor: ${booking.price}</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="text-studio-muted">Todavía no tenés un turno reservado. Podés agendarlo desde la sección <a href="#turnos" onclick="closeUserProfileModal()" class="font-semibold text-studio-garnet underline">Reservá tu Turno</a>.</p>
+        `;
+      }
+
+      box.classList.remove('hidden');
+    }
+
+    function logoutUser() {
+      // Eliminar únicamente la sesión activa; vs_registered_users conserva los datos y el turno
+      sessionStorage.removeItem(ACTIVE_SESSION_KEY);
+      document.getElementById('booking-success-banner').classList.add('hidden');
+      closeUserProfileModal();
+      syncSessionUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDERIZADO DE SERVICIOS Y FILTROS
+    // -----------------------------------------------------------------------
+    function renderServicesList(filter = 'all') {
+      const listEl = document.getElementById('services-list');
+      const filtered = SERVICES.filter(s => {
+        if (filter === 'shared') return !s.exclusive;
+        if (filter === 'exclusive') return s.exclusive;
+        return true;
+      });
+
+      listEl.innerHTML = filtered.map(service => {
+        const badgeHtml = service.exclusive
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-studio-garnetSoft text-studio-garnet border border-studio-garnetBorder">
+               Exclusivo Valyria
+             </span>`
+          : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-studio-surface text-studio-muted">
+               Valyria y Sugar
+             </span>`;
+
         return `
-          <article class="rounded-2xl border p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${t.cardBg}">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-3">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ${t.cardBadge}">
-                  Duración aprox: ${service.duration}
-                </span>
-                <span class="text-lg sm:text-xl font-extrabold whitespace-nowrap ${t.priceText}">
-                  ${service.price}
-                </span>
+          <div class="py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-2xl">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h3 class="font-section-title text-lg sm:text-xl font-semibold text-studio-charcoal">
+                  ${service.name}
+                </h3>
+                ${badgeHtml}
               </div>
-              <h3 class="text-lg font-bold mb-2">${service.name}</h3>
-              <p class="text-xs sm:text-sm leading-relaxed ${t.mutedText}">${service.desc}</p>
+              <p class="text-sm text-studio-muted leading-relaxed">
+                ${service.description}
+              </p>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-current/10">
-              <a
-                href="#"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-semibold transition-all ${t.cardBtn}"
+            <div class="flex items-center justify-between md:justify-end gap-5 pt-2 md:pt-0 border-t md:border-t-0 border-studio-line/60 shrink-0">
+              <span class="font-section-title text-xl sm:text-2xl font-bold text-studio-charcoal">
+                ${service.price}
+              </span>
+              <button
+                type="button"
+                onclick="preselectServiceAndScroll('${service.id}')"
+                class="inline-flex items-center gap-1.5 rounded-full border border-studio-charcoal hover:bg-studio-charcoal hover:text-white text-studio-charcoal text-xs sm:text-sm font-semibold px-4 py-2 transition-all active:scale-95"
               >
-                <span>Consultar por este servicio</span>
+                <span>Reservar</span>
                 <span>&rarr;</span>
-              </a>
+              </button>
             </div>
-          </article>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterServices(filter) {
+      document.querySelectorAll('.service-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-studio-charcoal text-white transition-all'
+          : 'service-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal transition-all';
+      });
+      renderServicesList(filter);
+    }
+
+    // -----------------------------------------------------------------------
+    // SISTEMA INTERACTIVO DE RESERVA DE TURNOS
+    // -----------------------------------------------------------------------
+    function initBookingSelect() {
+      const select = document.getElementById('booking-service-select');
+      select.innerHTML = SERVICES.map(s => `
+        <option value="${s.id}">
+          ${s.name} — ${s.price}${s.exclusive ? ' (Exclusivo Valyria)' : ''}
+        </option>
+      `).join('');
+    }
+
+    function onBookingServiceChange() {
+      const select = document.getElementById('booking-service-select');
+      const service = SERVICES.find(s => s.id === select.value) || SERVICES[0];
+      bookingState.serviceId = service.id;
+
+      document.getElementById('booking-selected-price').textContent = service.price;
+      document.getElementById('booking-service-desc').textContent = service.description;
+
+      const exclusivePill = document.getElementById('booking-exclusive-pill');
+      const exclusiveNotice = document.getElementById('exclusive-specialist-notice');
+
+      if (service.exclusive) {
+        exclusivePill.classList.remove('hidden');
+        exclusiveNotice.classList.remove('hidden');
+        setBookingSpecialist('Valyria');
+      } else {
+        exclusivePill.classList.add('hidden');
+        exclusiveNotice.classList.add('hidden');
+        setBookingSpecialist(bookingState.specialist);
+      }
+    }
+
+    function setBookingSpecialist(specialistName) {
+      const service = SERVICES.find(s => s.id === bookingState.serviceId) || SERVICES[0];
+      if (service.exclusive && specialistName === 'Sugar') {
+        return;
+      }
+
+      bookingState.specialist = specialistName;
+
+      const valBtn = document.getElementById('choice-valyria');
+      const sugBtn = document.getElementById('choice-sugar');
+      const dotVal = document.getElementById('dot-valyria');
+      const dotSug = document.getElementById('dot-sugar');
+
+      // Estilo Valyria
+      if (specialistName === 'Valyria') {
+        valBtn.className = 'flex items-center justify-between rounded-xl border border-studio-charcoal bg-studio-charcoal text-white px-5 py-4 text-left transition-all';
+        dotVal.className = 'w-3.5 h-3.5 rounded-full bg-white border-2 border-white';
+      } else {
+        valBtn.className = 'flex items-center justify-between rounded-xl border border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal px-5 py-4 text-left transition-all';
+        dotVal.className = 'w-3.5 h-3.5 rounded-full border border-zinc-400';
+      }
+
+      // Estilo Sugar (deshabilitada si el servicio es exclusivo de Valyria)
+      if (service.exclusive) {
+        sugBtn.disabled = true;
+        sugBtn.className = 'flex items-center justify-between rounded-xl border border-studio-line bg-studio-surface/60 text-studio-muted opacity-50 cursor-not-allowed px-5 py-4 text-left';
+        dotSug.className = 'w-3.5 h-3.5 rounded-full border border-zinc-300';
+      } else {
+        sugBtn.disabled = false;
+        if (specialistName === 'Sugar') {
+          sugBtn.className = 'flex items-center justify-between rounded-xl border border-studio-charcoal bg-studio-charcoal text-white px-5 py-4 text-left transition-all';
+          dotSug.className = 'w-3.5 h-3.5 rounded-full bg-white border-2 border-white';
+        } else {
+          sugBtn.className = 'flex items-center justify-between rounded-xl border border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal px-5 py-4 text-left transition-all';
+          dotSug.className = 'w-3.5 h-3.5 rounded-full border border-zinc-400';
+        }
+      }
+
+      renderTimeSlots();
+    }
+
+    function renderDateGrid() {
+      const grid = document.getElementById('booking-dates-grid');
+      grid.innerHTML = UPCOMING_DATES.map(d => {
+        const isSelected = d.id === bookingState.dateId;
+        const btnClasses = isSelected
+          ? 'border-studio-charcoal bg-studio-charcoal text-white'
+          : 'border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal';
+
+        return `
+          <button
+            type="button"
+            onclick="selectBookingDate('${d.id}')"
+            class="rounded-xl border ${btnClasses} py-2.5 px-2 flex flex-col items-center justify-center transition-all active:scale-95"
+          >
+            <span class="text-[11px] uppercase tracking-wider opacity-80">${d.dayName}</span>
+            <span class="font-section-title text-lg font-bold leading-tight my-0.5">${d.dayNumber}</span>
+            <span class="text-[11px] opacity-80">${d.month}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectBookingDate(dateId) {
+      bookingState.dateId = dateId;
+      renderDateGrid();
+      renderTimeSlots();
+    }
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('booking-times-grid');
+      const dateObj = UPCOMING_DATES.find(d => d.id === bookingState.dateId) || UPCOMING_DATES[0];
+
+      // Simulación realista de disponibilidad según fecha/especialista (dejando siempre mayoría libre)
+      const dateIndex = UPCOMING_DATES.findIndex(d => d.id === bookingState.dateId);
+      const unavailableIndex = (dateIndex + (bookingState.specialist === 'Valyria' ? 2 : 4)) % TIME_SLOTS.length;
+
+      if (TIME_SLOTS[unavailableIndex] === bookingState.time) {
+        const fallbackSlot = TIME_SLOTS.find((_, idx) => idx !== unavailableIndex);
+        bookingState.time = fallbackSlot;
+      }
+
+      grid.innerHTML = TIME_SLOTS.map((slot, idx) => {
+        const isUnavailable = idx === unavailableIndex;
+        const isSelected = slot === bookingState.time && !isUnavailable;
+
+        if (isUnavailable) {
+          return `
+            <button
+              type="button"
+              disabled
+              title="Horario ocupado"
+              class="rounded-xl border border-studio-line bg-studio-surface/70 text-zinc-400 line-through py-2.5 text-xs sm:text-sm font-medium cursor-not-allowed"
+            >
+              ${slot}
+            </button>
+          `;
+        }
+
+        const activeClasses = isSelected
+          ? 'border-studio-garnet bg-studio-garnet text-white font-semibold'
+          : 'border-studio-line bg-white text-studio-charcoal hover:border-studio-charcoal font-medium';
+
+        return `
+          <button
+            type="button"
+            onclick="selectBookingTime('${slot}')"
+            class="rounded-xl border ${activeClasses} py-2.5 text-xs sm:text-sm transition-all active:scale-95"
+          >
+            ${slot}
+          </button>
         `;
       }).join('');
 
-      // Nota debajo de servicios
-      const noteBox = document.getElementById('services-note');
-      noteBox.className = `mt-8 p-4 sm:p-5 rounded-2xl text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${t.noteBox}`;
-      document.getElementById('services-note-text').textContent = brand.noteText;
-
-      const noteCta = document.getElementById('services-note-cta');
-      noteCta.className = `inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs shrink-0 transition-all ${t.noteCta}`;
-      noteCta.href = '#';
-
-      // Renderizar Galería
-      document.getElementById('gallery-eyebrow').className = `text-xs font-bold uppercase tracking-[0.22em] block mb-2 ${t.eyebrow}`;
-      const gTitle = document.getElementById('gallery-title');
-      gTitle.className = `text-3xl sm:text-4xl tracking-tight ${brand.titleFontClass}`;
-
-      const gLink = document.getElementById('gallery-social-link');
-      gLink.href = '#';
-      document.getElementById('gallery-social-text').textContent = `Ver más en ${brand.socials[0].label}`;
-
-      const galleryGrid = document.getElementById('gallery-grid');
-      galleryGrid.innerHTML = brand.gallery.map(item => `
-        <figure class="group relative aspect-[4/5] rounded-2xl overflow-hidden ${t.galleryCard}">
-          <img
-            src="${item.image}"
-            alt="${item.title} - ${brand.name}"
-            loading="lazy"
-            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80';"
-            class="w-full h-full object-cover opacity-100 transition-transform duration-500 group-hover:scale-105"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-3.5 sm:p-4">
-            <span class="text-[10px] uppercase tracking-widest text-white/75 font-semibold">${item.tag}</span>
-            <figcaption class="text-xs sm:text-sm font-bold text-white mt-0.5">${item.title}</figcaption>
-          </div>
-        </figure>
-      `).join('');
-
-      // Renderizar Horarios, Ubicación y Redes
-      document.getElementById('info-card').className = `rounded-3xl p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 ${t.infoCard}`;
-      document.getElementById('icon-clock').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
-      document.getElementById('icon-pin').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
-      document.getElementById('icon-social').className = `w-9 h-9 rounded-xl flex items-center justify-center ${t.iconBox}`;
-
-      document.getElementById('hours-list').innerHTML = brand.hours.map(h => `
-        <li class="${t.mutedText} flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-current opacity-60"></span>
-          <span>${h}</span>
-        </li>
-      `).join('');
-
-      const addrEl = document.getElementById('location-address');
-      addrEl.className = `text-sm leading-relaxed mb-3 ${t.mutedText}`;
-      addrEl.textContent = brand.address;
-
-      document.getElementById('maps-btn').className = `inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all ${t.switchBtn}`;
-
-      const socialCopyEl = document.getElementById('social-copy');
-      socialCopyEl.className = `text-sm mb-3 ${t.mutedText}`;
-      socialCopyEl.textContent = brand.socialCopy;
-
-      document.getElementById('social-buttons').innerHTML = brand.socials.map(soc => `
-        <a
-          href="#"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border transition-all ${t.switchBtn}"
-        >
-          <span>${soc.label}</span>
-          <span>&nearr;</span>
-        </a>
-      `).join('');
-
-      // Footer
-      const footer = document.getElementById('landing-footer');
-      footer.className = `mt-auto border-t py-6 text-center text-xs ${t.footer}`;
-      document.getElementById('footer-brand-copy').textContent = `© 2026 ${brand.name} — Todos los derechos reservados.`;
-
-      // Volver arriba suavemente e iniciar autoplay
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      startCarouselAutoplay();
+      document.getElementById('booking-summary-datetime').textContent = `${dateObj.fullLabel} · ${bookingState.time} hs`;
     }
 
-    // Volver a la pantalla principal (Index Dual)
-    function backToSelector() {
-      pauseCarousel();
-      closeMobileMenu();
-      document.getElementById('brand-landing').classList.add('hidden');
-      document.getElementById('floating-wpp').classList.add('hidden');
-      document.getElementById('dual-selector').classList.remove('hidden');
-      currentBrandKey = null;
+    function selectBookingTime(slot) {
+      bookingState.time = slot;
+      renderTimeSlots();
     }
 
-    // Alternar directamente entre Sugar y Valyria desde el header
-    function switchBrandDirectly() {
-      closeMobileMenu();
-      const target = currentBrandKey === 'sugar' ? 'valyria' : 'sugar';
-      openBrand(target);
+    function preselectServiceAndScroll(serviceId) {
+      const select = document.getElementById('booking-service-select');
+      select.value = serviceId;
+      onBookingServiceChange();
+      document.getElementById('turnos').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Control de menú hamburguesa en Mobile
+    function selectSpecialistAndScroll(specialistName) {
+      const select = document.getElementById('booking-service-select');
+      const currentService = SERVICES.find(s => s.id === select.value) || SERVICES[0];
+
+      // Si se elige Sugar y estaba seleccionado un servicio exclusivo de Valyria, cambiar a Semipermanente
+      if (specialistName === 'Sugar' && currentService.exclusive) {
+        select.value = 'semipermanente';
+      }
+
+      bookingState.specialist = specialistName;
+      onBookingServiceChange();
+      document.getElementById('turnos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Confirmar Reserva de Turno
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      let session = getStoredSession();
+
+      // Si no inició sesión aún, validar e iniciar sesión con los campos inline
+      if (!session) {
+        const inlineNameEl = document.getElementById('inline-name');
+        const inlinePhoneEl = document.getElementById('inline-phone');
+        const nameErrEl = document.getElementById('inline-name-error');
+        const phoneErrEl = document.getElementById('inline-phone-error');
+
+        const validation = validateRegistrationFields(inlineNameEl.value, inlinePhoneEl.value);
+
+        if (validation.nameError) {
+          nameErrEl.textContent = validation.nameError;
+          nameErrEl.classList.remove('hidden');
+        } else {
+          nameErrEl.classList.add('hidden');
+        }
+
+        if (validation.phoneError) {
+          phoneErrEl.textContent = validation.phoneError;
+          phoneErrEl.classList.remove('hidden');
+        } else {
+          phoneErrEl.classList.add('hidden');
+        }
+
+        if (!validation.isValid) return;
+
+        session = { name: validation.name, phone: validation.phone, booking: null };
+        saveRegisteredUser(session);
+        sessionStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+          name: session.name,
+          phone: session.phone
+        }));
+      }
+
+      const service = SERVICES.find(s => s.id === bookingState.serviceId) || SERVICES[0];
+      const dateObj = UPCOMING_DATES.find(d => d.id === bookingState.dateId) || UPCOMING_DATES[0];
+
+      const bookingData = {
+        serviceId: service.id,
+        serviceName: service.name,
+        price: service.price,
+        specialist: bookingState.specialist,
+        dateId: dateObj.id,
+        dateLabel: dateObj.fullLabel,
+        time: bookingState.time
+      };
+
+      // Guardar turno asociado al usuario registrado en sessionStorage
+      saveRegisteredUser({
+        name: session.name,
+        phone: session.phone,
+        booking: bookingData
+      });
+
+      // Mostrar banner de confirmación inline
+      const banner = document.getElementById('booking-success-banner');
+      const detail = document.getElementById('booking-success-detail');
+      detail.textContent = `${service.name} con ${bookingData.specialist} el ${dateObj.fullLabel} a las ${bookingData.time} hs (${service.price}).`;
+      banner.classList.remove('hidden');
+
+      syncSessionUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // MENÚ MOBILE, TECLA ESCAPE Y FALLBACK DE IMÁGENES
+    // -----------------------------------------------------------------------
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('mobile-menu-btn');
       const isHidden = menu.classList.contains('hidden');
       if (isHidden) {
         menu.classList.remove('hidden');
-        menu.classList.add('mobile-menu-open');
         btn.classList.add('burger-active');
         btn.setAttribute('aria-expanded', 'true');
       } else {
-        menu.classList.add('hidden');
-        menu.classList.remove('mobile-menu-open');
-        btn.classList.remove('burger-active');
-        btn.setAttribute('aria-expanded', 'false');
+        closeMobileMenu();
       }
     }
 
@@ -942,156 +1860,41 @@
       const menu = document.getElementById('mobile-menu');
       const btn = document.getElementById('mobile-menu-btn');
       menu.classList.add('hidden');
-      menu.classList.remove('mobile-menu-open');
       btn.classList.remove('burger-active');
       btn.setAttribute('aria-expanded', 'false');
     }
 
-    // =====================================================================
-    // LÓGICA DEL CARRUSEL HERO (SLIDES, DOTS, AUTOPLAY Y SWIPE TÁCTIL)
-    // =====================================================================
-    function renderCarousel(brand) {
-      const track = document.getElementById('carousel-track');
-      const dotsContainer = document.getElementById('carousel-dots');
-
-      track.innerHTML = brand.slides.map((slide, idx) => {
-        const isSugar = brand.id === 'sugar';
-        const ctaClasses = isSugar
-          ? 'bg-[#D90429] hover:bg-[#9B001C] text-white shadow-lg shadow-rose-950/30'
-          : 'bg-[#F4F4F5] hover:bg-white text-[#09090B] shadow-lg shadow-black/50';
-
-        return `
-          <div
-            data-slide="${idx}"
-            style="background: ${slide.fallbackGradient};"
-            class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-out ${idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}"
-          >
-            <img
-              src="${slide.image}"
-              alt="${slide.title}"
-              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=80';"
-              class="w-full h-full object-cover object-center opacity-100"
-            />
-            <!-- Overlay adaptable según luminosidad de marca -->
-            <div class="absolute inset-0 ${slide.overlayClass || 'bg-gradient-to-t from-black/85 via-black/45 to-black/20'}"></div>
-
-            <!-- Contenido del Slide -->
-            <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10 md:p-14 pb-14 sm:pb-16 max-w-3xl">
-              <span class="inline-block w-fit px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] bg-white/15 text-white backdrop-blur-md border border-white/20 mb-3">
-                ${slide.tag}
-              </span>
-              <h1 class="text-2xl sm:text-4xl md:text-5xl text-white leading-tight ${brand.titleFontClass}">
-                ${slide.title}
-              </h1>
-              <p class="mt-2.5 sm:mt-3.5 text-xs sm:text-base text-white/85 max-w-xl leading-relaxed">
-                ${slide.subtitle}
-              </p>
-              <div class="mt-5 sm:mt-7">
-                <a
-                  href="#"
-                  class="inline-flex items-center gap-2.5 px-6 py-3 sm:px-7 sm:py-3.5 rounded-full text-xs sm:text-sm font-bold transition-all ${ctaClasses}"
-                >
-                  <span>${slide.cta}</span>
-                  <span>&rarr;</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      dotsContainer.innerHTML = brand.slides.map((_, idx) => `
-        <button
-          type="button"
-          onclick="goToSlide(${idx})"
-          aria-label="Ir a diapositiva ${idx + 1}"
-          class="h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlideIndex ? 'w-7 bg-white' : 'w-2 bg-white/45 hover:bg-white/75'}"
-        ></button>
-      `).join('');
+    function handleImageFallback(imgEl, label, bgColor) {
+      imgEl.onerror = null;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+          <rect width="900" height="560" fill="${bgColor}"/>
+          <text x="450" y="275" font-family="Georgia, serif" font-size="28" fill="#ffffff" text-anchor="middle">${label}</text>
+          <text x="450" y="315" font-family="sans-serif" font-size="14" letter-spacing="4" fill="#d4d4d8" text-anchor="middle">V &amp; S NAIL STUDIO</text>
+        </svg>
+      `;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    function updateSlideClasses() {
-      if (!currentBrandKey) return;
-      const slides = document.querySelectorAll('.carousel-slide');
-      const dots = document.querySelectorAll('#carousel-dots button');
-
-      slides.forEach((el, idx) => {
-        if (idx === currentSlideIndex) {
-          el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
-          el.classList.add('opacity-100', 'z-10');
-        } else {
-          el.classList.remove('opacity-100', 'z-10');
-          el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
-        }
-      });
-
-      dots.forEach((dot, idx) => {
-        if (idx === currentSlideIndex) {
-          dot.className = 'h-2 w-7 rounded-full bg-white transition-all duration-300 cursor-pointer';
-        } else {
-          dot.className = 'h-2 w-2 rounded-full bg-white/45 hover:bg-white/75 transition-all duration-300 cursor-pointer';
-        }
-      });
-    }
-
-    function nextSlide() {
-      if (!currentBrandKey) return;
-      const total = BRANDS[currentBrandKey].slides.length;
-      currentSlideIndex = (currentSlideIndex + 1) % total;
-      updateSlideClasses();
-    }
-
-    function prevSlide() {
-      if (!currentBrandKey) return;
-      const total = BRANDS[currentBrandKey].slides.length;
-      currentSlideIndex = (currentSlideIndex - 1 + total) % total;
-      updateSlideClasses();
-    }
-
-    function goToSlide(index) {
-      currentSlideIndex = index;
-      updateSlideClasses();
-    }
-
-    function startCarouselAutoplay() {
-      pauseCarousel();
-      carouselInterval = setInterval(nextSlide, 5500);
-    }
-
-    function pauseCarousel() {
-      if (carouselInterval) {
-        clearInterval(carouselInterval);
-        carouselInterval = null;
+    // Cerrar modales con tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRegisterModal();
+        closeLoginModal();
+        closeUserProfileModal();
+        closeMobileMenu();
       }
-    }
+    });
 
-    function resumeCarousel() {
-      if (currentBrandKey && !carouselInterval) {
-        startCarouselAutoplay();
-      }
-    }
-
-    // Soporte para gestos táctiles (Swipe izquierda / derecha en Mobile)
-    (function setupTouchSwipe() {
-      const carouselEl = document.getElementById('hero-carousel');
-      let touchStartX = 0;
-      let touchEndX = 0;
-
-      carouselEl.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-        pauseCarousel();
-      }, { passive: true });
-
-      carouselEl.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 45) {
-          if (diff > 0) nextSlide();
-          else prevSlide();
-        }
-        resumeCarousel();
-      }, { passive: true });
-    })();
+    // Inicialización al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServicesList('all');
+      initBookingSelect();
+      onBookingServiceChange();
+      renderDateGrid();
+      renderTimeSlots();
+      syncSessionUI();
+    });
   </script>
 </body>
 </html>
